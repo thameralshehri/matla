@@ -95,7 +95,8 @@ const acts=$$('.act'),path=$('.path'),pb=$$('.path a'),psun=$('#psun');let pnT=0
 const edge=y=>{const h=innerHeight-68,b=Math.min(130,innerWidth*.075),k=(y-h/2)/(h/2);return b*(1-Math.sqrt(Math.max(0,1-k*k)))};
 function drawPath(){if(mob())return;const h=innerHeight-68,at=p=>{const y=h*(.24+.52*p);return[y,edge(y)]};pb.forEach((a,i)=>{const[y,x]=at(i/(pb.length-1));a.style.top=y+'px';a.style.insetInlineEnd=x+'px'});const[y,x]=at(cl(pnS));psun.style.transform='translate('+(en?-x:x)+'px,'+y+'px)'}
 /* ---------- scene per act ---------- */
-function layout(){if(!W)return;const m=mob();
+let ck=0;
+function layout(){if(!W)return;const m=mob();clearTimeout(ck);if(act==='idea'||m)W.clip(null);else ck=setTimeout(()=>{const w=innerWidth*.52,a=Math.min(130,innerWidth*.075)+4,v=document.documentElement.clientWidth-w+a;W.clip(en?[w-a,v]:[0,v])},rm?0:1000);
  if(act==='idea'){m?(W.fit(.62,1),W.offset(0,-.03)):(W.fit(.7,.5),W.offset(SX*.22,-.02));return}
  if(!m){W.fit(.8,.44);W.offset(SX*.265,-.01);return}
  const H=innerHeight-68,pn=$('#'+act+' .pan').offsetHeight,v=cl((H-pn+14)/H,.24,.7);W.fit(v,1);W.offset(0,.5-v/2)}
