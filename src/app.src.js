@@ -7,10 +7,10 @@ const SAMPLE=[3,3,2,2,3,1,1,2,1,2,2,1,2,3,2,2,0,2,2,1],FULL=Array(20).fill(3),NO
 let ans=NONE.slice(),cur=0,act='idea',W=null,beat=-1,done=false,goal=0,pro=0;
 const total=()=>Math.round(ans.reduce((s,v)=>s+(v||0),0)/60*100),mark=p=>document.documentElement.style.setProperty('--mk',p);
 /* ---------- simple / specialist ---------- */
-function setMode(v){pro=v;document.body.dataset.pro=v;$$('.mode button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===v));if($('#q').firstChild&&cur<20)drawQ();setGoal(goal)}
+function setMode(v){pro=v;document.body.dataset.pro=v;$$('.mode button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===v));if($('#q').firstChild&&cur<20)drawQ()}
 $$('.mode button').forEach(b=>b.onclick=()=>setMode(+b.dataset.m));
 /* ---------- story ---------- */
-const S5=t(['موظف جديد، وهذا يومه الأول.','وصل وما لقى جهاز، ولا أحد يستقبله. ينطفي حماسه.','استقبله صح، ويطلع.','مطلع يقيس هالفرق: 20 ممارسة، ودرجة من 100.','طيب، لو كل جهة في المملكة قاسته؟'],['A new employee, on their first day.','No laptop ready, nobody to greet them. The spark goes out.','Welcome them well, and they rise.','Matla measures that difference: 20 practices, one score out of 100.','What if every organization in the Kingdom measured it?']);
+const S5=t(['موظف جديد، وهذا يومه الأول.','وصل وما لقى جهاز، ولا أحد يستقبله. ينطفي حماسه.','استقبله صح، ويطلع.','مطلع يقيس هالفرق: 20 ممارسة، ودرجة من 100.','وكل موظف يبقى، يقرّبنا خطوة من 2030.'],['A new employee, on their first day.','No laptop ready, nobody to greet them. The spark goes out.','Welcome them well, and they rise.','Matla measures that difference: 20 practices, one score out of 100.','And everyone who stays brings us one step closer to 2030.']);
 const SC=[w=>{w.view('tree');w.levels(NONE);w.size(.4);w.person(1,0,0);w.score(50);w.dawn(.42)},w=>{w.view('tree');w.levels(NONE);w.size(.4);w.person(1,0,1);w.score(0);w.dawn(0)},w=>{w.view('tree');w.levels(FULL);w.size(1);w.person(0,1,0);w.score(100);w.dawn(1)},w=>{w.view('tree');w.levels(SAMPLE);w.size(1);w.person(0,1,0);w.score(62);w.dawn(.72)},w=>{w.view('globe');w.levels(FULL);w.size(1);w.person(0,1,0);w.score(100);w.forest(1)}],MK=[.5,0,1,.62,1];
 let st=0;const D=4000;let el=0,playing=!rm,lastT=0;
 const cap=$('#cap'),segs=$$('#segs button'),pp=$('#pp');
@@ -52,9 +52,9 @@ function drawQ(){const i=cur,all=ans.every(v=>v!=null);
  if(i)$('#bk').onclick=()=>go(i-1);$('#smp').onclick=()=>{clearTimeout(go.t);ans=SAMPLE.slice();cur=20;drawQ()};paint()}
 /* ---------- vision ---------- */
 const gl=$('#goals');
-GOALS.forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<b>'+g.n+'</b><span>'+g.t[I]+'</span>';b.onclick=()=>setGoal(i);gl.append(b)});
+GOALS.forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.textContent=g.a[I];b.onclick=()=>setGoal(i);gl.append(b)});
 function setGoal(i){goal=i;const g=GOALS[i];[...gl.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- $('#gd').innerHTML='<p class="gs">'+g[pro?'p':'s'][I]+'</p><p class="ax">'+t('وهذي الممارسات اللي تخدمه','The practices that serve it')+'</p><ul>'+g.k.map(k=>'<li>'+Q[k][I][0]+'</li>').join('')+'</ul>';if(W&&act==='vision')apply()}
+ $('#gd').innerHTML='<ol class="chain">'+g.s[I].map((x,k)=>'<li style="--i:'+k+'"><span>'+x+'</span></li>').join('')+'</ol><p class="obj"><b>'+t('هدف الرؤية ','Vision objective ')+g.n+'</b>'+g.t[I]+'</p><p class="fine">'+t('هذا منطق الفكرة، والقياس هو اللي يثبته.','This is the logic of the idea. Measurement is what proves it.')+'</p>';if(W&&act==='vision')apply()}
 /* ---------- baseline ---------- */
 const bs=$('#bs'),BASE=40;let ba=null,bDone=false;
 const wd=d=>d%100===0?d+' موظف زيادة':d===10?'10 موظفين زيادة':d+' موظف زيادة';
