@@ -20,12 +20,20 @@ export const Q=[
 [['فيه تهيئة خاصة لحديث التخرج في أول وظيفة','يعني أحد ياخذ بيده، لأنها أول مرة يشتغل.','Graduate Onboarding'],['Dedicated onboarding for graduates in their first job','Someone guides them, because it is all new.','Graduate onboarding']],
 [['تهيئة الوافد تشمل الإقامة والتأمين والسكن إن وجد','يعني يرتاح باله ويركز في شغله.','Relocation Support'],['Expat onboarding covers residency, insurance and any housing','They settle in and focus on work.','Relocation support']],
 [['الخطة تراعي رمضان والأعياد ومواسم الدوام','يعني ما تبدأ تهيئته في آخر أسبوع من رمضان.','Seasonal Planning'],['The plan accounts for Ramadan, Eid and seasonal hours','Nobody starts onboarding in the last week of Ramadan.','Seasonal planning']]];
+// one invented employee, two welcomes: [day label, [ar welcomed, forgotten], [en welcomed, forgotten]]
+export const DAYS=[[1,['مديري استقبلني عند الباب. جهازي جاهز، واسمي على المكتب.','وصلت، ومحد يدري إني جاي. جلست أنتظر ساعتين.'],['My manager met me at the door. My laptop was ready, my name on the desk.','I arrived and nobody knew I was coming. I waited two hours.']],
+[7,['عرفت مين أسأل ومين يعتمد. واليوم تغديت مع الفريق.','جهازي ما وصل للحين. أشتغل من جوالي.'],['I know who to ask and who approves. Today I had lunch with the team.','Still no laptop. I am working from my phone.']],
+[30,['جلست مع مديري، وصارت أهدافي واضحة.','محد قال لي وش المطلوب مني بالضبط.'],['I sat with my manager, and my goals became clear.','Nobody has told me what exactly is expected of me.']],
+[90,['سألوني عن رأيي، وتغيّر شي فعلاً.','أمس حدّثت سيرتي الذاتية.'],['They asked what I think, and something actually changed.','Yesterday I updated my CV.']],
+[180,['ثبّتوني. واليوم أنا اللي أستقبل الموظف الجديد.','قدّمت استقالتي. وبيرجعون يدورون من جديد.'],['I am confirmed. And today I am the one welcoming the new hire.','I handed in my resignation. They will start searching all over again.']]];
 export const WHO=[
 [['موظف','تذكر أول يوم لك؟ أكيد تذكر مين استقبلك، أو إن محد استقبلك. هذي الفكرة عشان اللي يجي بعدك.'],['I have a job','Remember your first day? You remember who welcomed you, or that nobody did. This is for whoever comes after you.']],
 [['أدور وظيفة','وظيفتك الجاية لها يوم أول. وتستاهل تدخل وتلقى كل شي جاهز لك.'],['I am job hunting','Your next job has a first day. You deserve to walk in and find everything ready.']],
 [['مدير','اللي يتركك بدري ترجع تدور بداله وتعلّم من الصفر. هنا تعرف وش تصلح أول.'],['I manage people','When someone leaves early, you search and train from zero again. Here you see what to fix first.']],
+[['لسه أدرس','مثل أول يوم مدرسة. لو أحد مسك يدك ووراك فصلك، تحبها من أول يوم. الوظيفة نفس الشي.'],['I am a student','It is like the first day of school. If someone takes your hand and shows you your class, you love it from day one. Work is the same.']],
 [['أم أو أب','ولدك أو بنتك بيوم بيدخلون أول وظيفة لهم. مين بيستقبلهم؟'],['I am a parent','One day your son or daughter will walk into a first job. Who will be there to greet them?']],
-[['أشتغل على الرؤية','كل هدف كبير يمر من يوم موظف واحد. وهذا اليوم نقدر نقيسه.'],['I work on the Vision','Every big objective passes through one person’s day. And that day can be measured.']],
+[['أهل الرؤية','كل هدف كبير يمر من يوم موظف واحد. وهذا اليوم نقدر نقيسه.'],['I work on the Vision','Every big objective passes through one person’s day. And that day can be measured.']],
+[['متقاعد','سنين خبرتك كلها بدت بيوم أول. وأكيد تذكر اسم اللي علّمك فيه.'],['I am retired','All your years of experience began with one first day. You surely remember who taught you.']],
 [['بس مار','حياك! بس بكرة يا إنك جديد عند أحد، يا إن أحد جديد عندك.'],['Just passing by','Welcome! But tomorrow you will be new somewhere, or someone will be new with you.']]];
 // each angle: short name, objective number and name, then the path: what we do -> what changes -> what the Vision gains
 export const GOALS=[

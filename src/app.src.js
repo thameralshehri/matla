@@ -1,4 +1,4 @@
-import {makeWorld} from './world.js';import {Q,GOALS,WHO} from './copy.js';
+import {makeWorld} from './world.js';import {Q,GOALS,WHO,DAYS} from './copy.js';
 const en=document.documentElement.lang==='en',t=(a,e)=>en?e:a,SX=en?-1:1,I=en?1:0;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],rm=matchMedia('(prefers-reduced-motion:reduce)').matches,mob=()=>innerWidth<900,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 document.documentElement.classList.add('js');
@@ -7,8 +7,8 @@ const SAMPLE=[3,3,2,2,3,1,1,2,1,2,2,1,2,3,2,2,0,2,2,1],FULL=Array(20).fill(3),NO
 let ans=NONE.slice(),cur=0,act='idea',W=null,beat=-1,done=false,goal=0,pro=0;
 const total=()=>Math.round(ans.reduce((s,v)=>s+(v||0),0)/60*100),mark=p=>document.documentElement.style.setProperty('--mk',p);
 /* ---------- simple / specialist ---------- */
-function setMode(v){pro=v;document.body.dataset.pro=v;$$('.mode button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===v));if($('#q').firstChild&&cur<20)drawQ()}
-$$('.mode button').forEach(b=>b.onclick=()=>setMode(+b.dataset.m));
+function setMode(v){pro=v;document.body.dataset.pro=v;$$('.mode [data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===v));if($('#q').firstChild&&cur<20)drawQ()}
+$$('.mode [data-m]').forEach(b=>b.onclick=()=>setMode(+b.dataset.m));
 /* ---------- story ---------- */
 const S5=t(['موظف جديد، وهذا يومه الأول.','وصل وما لقى جهاز، ولا أحد يستقبله. ينطفي حماسه.','استقبله صح، ويطلع.','مطلع يقيس هالفرق: 20 ممارسة، ودرجة من 100.','وكل موظف يبقى، يقرّبنا خطوة من 2030.'],['A new employee, on their first day.','No laptop ready, nobody to greet them. The spark goes out.','Welcome them well, and they rise.','Matla measures that difference: 20 practices, one score out of 100.','And everyone who stays brings us one step closer to 2030.']);
 const SC=[w=>{w.view('tree');w.levels(NONE);w.size(.4);w.person(1,0,0);w.score(50);w.dawn(.42)},w=>{w.view('tree');w.levels(NONE);w.size(.4);w.person(1,0,1);w.score(0);w.dawn(0)},w=>{w.view('tree');w.levels(FULL);w.size(1);w.person(0,1,0);w.score(100);w.dawn(1)},w=>{w.view('tree');w.levels(SAMPLE);w.size(1);w.person(0,1,0);w.score(62);w.dawn(.72)},w=>{w.view('globe');w.levels(FULL);w.size(1);w.person(0,1,0);w.score(100);w.forest(1)}],MK=[.5,0,1,.62,1];
@@ -27,7 +27,20 @@ pp.onclick=()=>{if(done){el=0;done=false;beat=-1;setBeat(0);setPlay(true)}else s
 let who=0;const wb=$('#who'),wy=$('#why');
 WHO.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.textContent=w[I][0];b.onclick=()=>setWho(i);wb.append(b)});
 function setWho(i){who=i;[...wb.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));wy.classList.remove('in');void wy.offsetWidth;wy.textContent=WHO[i][I][1];wy.classList.add('in');if(W&&act==='you')apply()}
-const YOU=[w=>{SC[3](w)},w=>{SC[0](w)},w=>{w.view('tree');w.levels(FULL.map((_,i)=>i%3?0:3));w.size(1);w.person(0,1,0);w.score(35);w.dawn(.35)},w=>{w.view('tree');w.levels(FULL);w.size(.5);w.person(0,1,0);w.score(50);w.dawn(.8)},w=>{SC[4](w)},w=>{SC[2](w)}];
+const YOU=[w=>{SC[3](w)},w=>{SC[0](w)},w=>{w.view('tree');w.levels(FULL.map((_,i)=>i%3?0:3));w.size(1);w.person(0,1,0);w.score(35);w.dawn(.35)},w=>{w.view('tree');w.levels(FULL);w.size(.42);w.person(0,1,0);w.score(20);w.dawn(.9)},w=>{w.view('tree');w.levels(FULL);w.size(.62);w.person(0,1,0);w.score(50);w.dawn(.8)},w=>{SC[4](w)},w=>{SC[2](w)},w=>{SC[0](w)}];
+/* ---------- one employee, two welcomes ---------- */
+let way=0,dayI=0,jT=0,jDone=false,dnv=1;const jd=$('#jd'),dq=$('#dq'),dn=$('#dn'),wa=$$('#ways button');
+function setDay(i,w=way){const ch=i!==dayI||w!==way||!dq.textContent;dayI=i;way=w;jd.value=i;wa.forEach((b,j)=>b.setAttribute('aria-pressed',j===w));$('#journey').dataset.way=w;const D=DAYS[i],from=dnv,to=D[0],t0=performance.now();jd.setAttribute('aria-valuetext',t('اليوم ','Day ')+to);
+ (function run(n){const k=rm?1:cl((n-t0)/450);dnv=Math.round(from+(to-from)*k);dn.textContent=dnv;if(k<1&&dayI===i)requestAnimationFrame(run)})(performance.now());
+ if(ch){dq.classList.remove('in');void dq.offsetWidth;dq.textContent=D[1+I][w];dq.classList.add('in')}if(W&&act==='journey')apply()}
+function sceneJ(){W.view('tree');const i=dayI;if(!way){if(i===0){W.levels(NONE);W.size(.4);W.person(1,0,0);W.score(12);W.dawn(.4)}else{W.person(0,1,0);W.levels(FULL.map((_,k)=>i===1?(k%2?1:2):i===2?2:3));W.size([0,.5,.72,.88,1][i]);W.score([0,28,52,78,100][i]);W.dawn([0,.5,.65,.82,1][i])}}
+ else{if(i===0){W.levels(NONE);W.size(.4);W.person(1,0,1);W.score(5);W.dawn(.08)}else{W.person(0,1,0);W.levels(FULL.map((_,k)=>i===1?(k%3?0:1):i===2?(k%4?0:1):i===3?0:null));W.size([0,.5,.55,.55,.5][i]);W.score([0,16,12,6,0][i]);W.dawn([0,.3,.22,.1,0][i])}}}
+const stopJ=()=>{clearInterval(jT);jDone=true};
+jd.oninput=()=>{stopJ();setDay(+jd.value)};wa.forEach((b,i)=>b.onclick=()=>{stopJ();setDay(dayI,i)});
+function demoJ(){if(jDone||rm)return;jDone=true;jT=setInterval(()=>{if(act!=='journey')return;if(dayI>=4){clearInterval(jT);return}setDay(dayI+1)},2300)}
+/* ---------- hand-drawn stroke under the words that matter ---------- */
+$$('.ink').forEach((e,i)=>{const p=['M3 9C40 3 88 4 130 6S180 7 197 4','M4 6C52 10 96 3 142 5S182 9 196 6','M3 7C30 4 70 9 108 6S168 3 197 8'][i%3];e.insertAdjacentHTML('beforeend','<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="'+p+'"/></svg>')});
+if('IntersectionObserver'in window){const io=new IntersectionObserver(x=>x.forEach(e=>e.isIntersecting&&(e.target.classList.add('drawn'),io.unobserve(e.target))),{threshold:.9});$$('.ink').forEach(e=>io.observe(e))}else $$('.ink').forEach(e=>e.classList.add('drawn'));
 /* ---------- today -> 2030: a gentle curve driven by scroll ---------- */
 const cv=$('#cv'),cp=$('#cvp'),cg=$('#cvg'),cs=$('#cvs'),CL=cp.getTotalLength(),stops=$$('#stops button'),steps=$$('#steps article'),AT=[.015,.34,.66,.985];
 let cvT=0,cvS=-1,stp=-1;cg.style.strokeDasharray=CL;
@@ -103,6 +116,7 @@ function layout(){if(!W)return;const m=mob();clearTimeout(ck);if(act==='idea'||m
 function apply(){if(!W)return;layout();W.hi(null);if(act!=='scale'){clearTimeout(st);const m=act==='idea'&&beat===4&&done||act==='today'&&stp===3;if(m&&act==='today'){W.map(1,0);st=setTimeout(()=>{if(act==='today'&&stp===3)W.map(1,1)},2300)}else W.map(m?1:0,1)}
  if(act==='idea'&&beat>=0)SC[beat](W);
  if(act==='you')YOU[who](W);
+ if(act==='journey'){sceneJ();demoJ()}
  if(act==='today')SC[[0,1,3,4][Math.max(0,stp)]](W);
  if(act==='base'||act==='vision'||act==='measure'){W.view('tree');W.person(0,1);W.size(1)}
  if(act==='measure'){const s=total();W.levels(ans);W.size(.5+.5*Math.min(1,ans.filter(v=>v!=null).length/8));W.score(s);W.dawn(.12+.88*s/100)}
@@ -119,9 +133,9 @@ function onScroll(){const m=innerHeight*.52;let a=null,ix=0;acts.forEach((s,i)=>
   pb.forEach(x=>x.setAttribute('aria-current',x.hash==='#'+act));$$('.top nav a').forEach(x=>x.toggleAttribute('aria-current',x.hash==='#'+act));apply();if(still&&W){W.jump();W.step(.016,1)}}}
 addEventListener('scroll',onScroll,{passive:true});document.addEventListener('visibilitychange',onScroll);
 let rw=innerWidth,rh=innerHeight;addEventListener('resize',()=>{if(innerWidth===rw&&Math.abs(innerHeight-rh)<140)return;rw=innerWidth;rh=innerHeight;pnS=pnT;drawPath();if(!W)return;W.resize();apply();if(still){W.jump();W.step(.016,1)}});
-setWho(0);placeStops();setGoal(0);setMode(0);drawQ();setN(2030);setB(30);setPlay(playing);setStep(0);onScroll();drawCurve(0);cvS=0;pnS=pnT;drawPath();
+setWho(0);setDay(0);placeStops();setGoal(0);setMode(0);drawQ();setN(2030);setB(30);setPlay(playing);setStep(0);onScroll();drawCurve(0);cvS=0;pnS=pnT;drawPath();
 /* ---------- text first, scene after paint ---------- */
-function boot(){try{W=makeWorld($('#scene'),{still:rm,input:document.querySelector('main'),onTap(x,y){if(act!=='measure'){W.gust();return}const i=W.pick(x,y);if(i>=0)go(i)}});
+function boot(){try{W=makeWorld($('#scene'),{land:(en?'../':'')+'img/land.webp',onTex(){if(still&&W){W.jump();W.step(.016,1)}},still:rm,input:document.querySelector('main'),onTap(x,y){if(act!=='measure'){W.gust();return}const i=W.pick(x,y);if(i>=0)go(i)}});
   const raw=W;if(rm){const wrap=f=>(...a)=>{const r=f(...a);clearTimeout(boot.t);boot.t=setTimeout(()=>{raw.jump();raw.step(.016,1)},30);return r};['levels','score','hi','forest','view','map'].forEach(k=>{W[k]=wrap(W[k].bind(W))})}
   $('#scene').addEventListener('webglcontextlost',e=>{e.preventDefault();document.documentElement.classList.add('no3d')});
   if(beat<0)setBeat(0);apply();W.jump();W.step(.016,1);document.documentElement.classList.add('ready');W.run(!still)}
