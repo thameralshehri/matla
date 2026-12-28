@@ -27,11 +27,11 @@ const BEATS=[
  {t:'مطلع يقيس هذا الفرق: 20 ممارسة، ودرجة من 100.',f:w=>{w.view('tree');w.levels(SAMPLE);w.size(1);w.person(0,1,0);w.score(62);w.dawn(.72)}},
  {t:'وإذا قاسته كل جهة في المملكة؟',f:w=>{w.view('globe2');w.levels(Array(20).fill(3));w.size(1);w.person(0,1,0);w.score(100);w.forest(1)}}];
 if(en)BEATS.forEach((b,i)=>b.t=EN.BEATS[i]);
-const D=4000;let el=0,playing=!rm,lastT=0;
+let st=0;const D=4000;let el=0,playing=!rm,lastT=0;
 const cap=$('#cap'),segs=$$('#segs button'),pp=$('#pp');
 function setBeat(i){if(i===beat)return;beat=i;cap.classList.remove('in');void cap.offsetWidth;cap.textContent=BEATS[i].t;cap.classList.add('in');segs.forEach((b,j)=>{b.setAttribute('aria-current',j===i);b.firstChild.style.transform='scaleX('+(j<i?1:0)+')'});if(act==='idea')mark([.5,0,1,.62,1][i]);if(W&&act==='idea')apply()}
 function setPlay(v){playing=v;pp.dataset.s=v?'pause':done?'again':'play';pp.setAttribute('aria-label',v?_('إيقاف مؤقت','pause'):done?_('إعادة العرض','again'):_('تشغيل','play'))}
-function tick(t){const dt=Math.min(100,t-(lastT||t));lastT=t;if(playing&&act==='idea'&&!document.hidden&&scrollY<innerHeight*.6){el+=dt;const i=Math.min(4,el/D|0);setBeat(i);segs[i].firstChild.style.transform='scaleX('+Math.min(1,el/D-i)+')';if(el>=D*5){done=true;setPlay(false)}}requestAnimationFrame(tick)}
+function tick(t){const dt=Math.min(100,t-(lastT||t));lastT=t;if(playing&&act==='idea'&&!document.hidden&&scrollY<innerHeight*.6){el+=dt;const i=Math.min(4,el/D|0);setBeat(i);segs[i].firstChild.style.transform='scaleX('+Math.min(1,el/D-i)+')';if(el>=D*5){done=true;setPlay(false);if(W&&act==='idea'){W.map(1,0);st=setTimeout(()=>{if(act==='idea'&&done)W.map(1,1)},2300)}}}requestAnimationFrame(tick)}
 segs.forEach((b,i)=>b.onclick=()=>{el=i*D;done=false;setBeat(i);if(rm)segs[i].firstChild.style.transform='scaleX(1)'});
 pp.onclick=()=>{if(done){el=0;done=false;beat=-1;setBeat(0);setPlay(true)}else setPlay(!playing)};
 /* ---------- measure ---------- */
@@ -64,19 +64,22 @@ bs.oninput=()=>{cancelAnimationFrame(ba);bDone=true;setB(+bs.value)};
 function demoB(){if(bDone)return;bDone=true;if(rm)return;const t0=performance.now(),f=t=>{const k=Math.min(1,Math.max(0,(t-t0-1500)/2600));setB(30+15*k*k*(3-2*k));if(k<1)ba=requestAnimationFrame(f)};ba=requestAnimationFrame(f)}
 /* ---------- scale ---------- */
 const rg=$('#rg'),ct=$('#ct');let auto=null;
-function setN(n){n=Math.round(n);rg.value=n;ct.textContent=n;$('#ph').textContent=_(['جهة واحدة تقيس.','جهات متفرقة تقيس، ولكل منها درجتها.','قطاعات كاملة تُقارن بمسطرة واحدة.','الصورة الوطنية بدأت تظهر.','المملكة ترى أين يطلع موظفها الجديد، وأين ينطفئ.'],'SCALE')[n<2?0:n<700?1:n<1500?2:n<2030?3:4];if(W&&act==='scale')W.forest(n/2030)}
+function setN(n){n=Math.round(n);rg.value=n;ct.textContent=n;$('#ph').textContent=_(['جهة واحدة تقيس.','جهات متفرقة تقيس، ولكل منها درجتها.','قطاعات كاملة تُقارن بمسطرة واحدة.','الصورة الوطنية بدأت تظهر.','المملكة ترى أين يطلع موظفها الجديد، وأين ينطفئ.'],'SCALE')[n<2?0:n<700?1:n<1500?2:n<2030?3:4];if(act==='scale'){if(n<2030)setMapMode(0,1);if(W)W.forest(n/2030)}}
+let mapOn=0,mt=0;const mb=$$('#mm button');
+function setMapMode(v,quiet){mapOn=v;clearTimeout(mt);mb.forEach((b,i)=>b.setAttribute('aria-pressed',i===v));if(W){W.map(v,v?0:1);if(v)mt=setTimeout(()=>W.map(1,1),rm?0:2300)}if(v)$('#ph').textContent=_('النخيل نفسه على أرضه، والشمس تطلع من شرقه.','map')}
+mb.forEach((b,i)=>b.onclick=()=>{cancelAnimationFrame(auto);swept=true;if(+rg.value<2030)setN(2030);else setN(2030);if(i)setMapMode(1);else setMapMode(0)});
 rg.oninput=()=>{cancelAnimationFrame(auto);auto=null;setN(+rg.value)};
-let swept=false;function sweep(){if(swept||rm){if(rm)setN(2030);return}swept=true;const t0=performance.now();const f=t=>{const k=Math.min(1,Math.max(0,(t-t0-500)/4200));setN(1+2029*k*k*(3-2*k));if(k<1)auto=requestAnimationFrame(f)};auto=requestAnimationFrame(f)}
+let swept=false;function sweep(){if(swept||rm){if(rm)setN(2030);return}swept=true;const t0=performance.now();const f=t=>{const k=Math.min(1,Math.max(0,(t-t0-500)/4200));setN(1+2029*k*k*(3-2*k));if(k<1)auto=requestAnimationFrame(f);else mt=setTimeout(()=>{if(act==='scale')setMapMode(1)},2600)};auto=requestAnimationFrame(f)}
 /* ---------- scene per act ---------- */
 function layout(){if(!W)return;const m=mob(),globe=act==='scale'||(act==='idea'&&beat===4);
  if(act==='idea')m?W.offset(0,globe?-.02:-.025):W.offset(SX*.21,-.02);
  else if(act==='scale')m?W.offset(0,innerHeight<700?.215:.165):W.offset(SX*.2,0);
  else m?W.offset(0,.25):W.offset(SX*.22,-.02)}
-function apply(){if(!W)return;W.hi(null);if(act==='idea'&&beat>=0){BEATS[beat].f(W);if(beat!==4)W.view('tree')}
+function apply(){if(!W)return;W.hi(null);if(act!=='scale'){clearTimeout(st);if(act==='idea'&&beat===4&&done)W.map(1,1);else W.map(0,1)}if(act==='idea'&&beat>=0){BEATS[beat].f(W);if(beat!==4)W.view('tree')}
  if(act==='measure'){const s=total();W.view(mob()?'far':'tree');W.person(0,1);W.levels(ans);W.size(.5+.5*Math.min(1,ans.filter(v=>v!=null).length/8));W.score(s);W.dawn(.12+.88*s/100)}
  if(act==='base'){W.view(mob()?'far':'tree');W.person(0,1);W.size(1);sceneB(70-Math.round(+bs.value));demoB()}
  if(act==='vision'){W.view(mob()?'far':'tree');W.person(0,1);W.levels(Array(20).fill(3));W.size(1);W.score(100);W.dawn(.55);W.hi(GOALS[goal].p);W.focus(GOALS[goal].p[0])}
- if(act==='scale'){W.view('globe2');W.person(0,1);W.levels(Array(20).fill(3));W.size(1);W.score(100);W.forest(+rg.value/2030);sweep()}
+ if(act==='scale'){W.view('globe2');W.person(0,1);W.levels(Array(20).fill(3));W.size(1);W.score(100);W.forest(+rg.value/2030);W.map(mapOn,mapOn?1:null);sweep()}
  layout()}
 const acts=$$('.act');let sceneOn=true;
 function onScroll(){const m=innerHeight*.5;let a=null;acts.forEach(s=>{const r=s.getBoundingClientRect();if(r.top<=m&&r.bottom>m)a=s.id});const sh=$('.sheet').getBoundingClientRect().top;sceneOn=sh>0;if(W)W.run(sceneOn&&!document.hidden&&!still);
@@ -106,7 +109,7 @@ $('#lang').addEventListener('click',e=>{e.preventDefault();const b=[...document.
 drawQ();setGoal(0);setN(2030);setB(30);setPlay(playing);
 /* ---------- start: text first, scene after paint ---------- */
 function boot(){try{W=makeWorld($('#scene'),{still:rm,input:document.querySelector('main'),onTap(x,y){if(act!=='measure'){W.gust();return}const i=W.pick(x,y);if(i>=0)go(i)}});
-  const raw=W;if(rm){const wrap=f=>(...a)=>{const r=f(...a);clearTimeout(boot.t);boot.t=setTimeout(()=>{raw.jump();raw.step(.016,1)},30);return r};['levels','score','hi','forest','view'].forEach(k=>{W[k]=wrap(W[k].bind(W))})}
+  const raw=W;if(rm){const wrap=f=>(...a)=>{const r=f(...a);clearTimeout(boot.t);boot.t=setTimeout(()=>{raw.jump();raw.step(.016,1)},30);return r};['levels','score','hi','forest','view','map'].forEach(k=>{W[k]=wrap(W[k].bind(W))})}
   $('#scene').addEventListener('webglcontextlost',e=>{e.preventDefault();document.documentElement.classList.add('no3d')});
   if(beat<0)setBeat(0);apply();W.jump();W.step(.016,1);document.documentElement.classList.add('ready');W.run(!still)}
  catch(e){document.documentElement.classList.add('no3d','ready')}
