@@ -1,4 +1,4 @@
-import {makeWorld} from './world.js';import {Q,GOALS} from './copy.js';
+import {makeWorld} from './world.js';import {Q,GOALS,WHO} from './copy.js';
 const en=document.documentElement.lang==='en',t=(a,e)=>en?e:a,SX=en?-1:1,I=en?1:0;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],rm=matchMedia('(prefers-reduced-motion:reduce)').matches,mob=()=>innerWidth<900,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 document.documentElement.classList.add('js');
@@ -23,6 +23,11 @@ function tick(n){const dt=Math.min(100,n-(lastT||n));lastT=n;if(playing&&act==='
  requestAnimationFrame(tick)}
 segs.forEach((b,i)=>b.onclick=()=>{el=i*D;done=false;setBeat(i);if(rm)segs[i].firstChild.style.transform='scaleX(1)'});
 pp.onclick=()=>{if(done){el=0;done=false;beat=-1;setBeat(0);setPlay(true)}else setPlay(!playing)};
+/* ---------- why should I read this ---------- */
+let who=0;const wb=$('#who'),wy=$('#why');
+WHO.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.textContent=w[I][0];b.onclick=()=>setWho(i);wb.append(b)});
+function setWho(i){who=i;[...wb.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));wy.classList.remove('in');void wy.offsetWidth;wy.textContent=WHO[i][I][1];wy.classList.add('in');if(W&&act==='you')apply()}
+const YOU=[w=>{SC[3](w)},w=>{SC[0](w)},w=>{w.view('tree');w.levels(FULL.map((_,i)=>i%3?0:3));w.size(1);w.person(0,1,0);w.score(35);w.dawn(.35)},w=>{w.view('tree');w.levels(FULL);w.size(.5);w.person(0,1,0);w.score(50);w.dawn(.8)},w=>{SC[4](w)},w=>{SC[2](w)}];
 /* ---------- today -> 2030: a gentle curve driven by scroll ---------- */
 const cv=$('#cv'),cp=$('#cvp'),cg=$('#cvg'),cs=$('#cvs'),CL=cp.getTotalLength(),stops=$$('#stops button'),steps=$$('#steps article'),AT=[.015,.34,.66,.985];
 let cvT=0,cvS=-1,stp=-1;cg.style.strokeDasharray=CL;
@@ -96,6 +101,7 @@ function layout(){if(!W)return;const m=mob();
  const H=innerHeight-68,pn=$('#'+act+' .pan').offsetHeight,v=cl((H-pn+14)/H,.24,.7);W.fit(v,1);W.offset(0,.5-v/2)}
 function apply(){if(!W)return;layout();W.hi(null);if(act!=='scale'){clearTimeout(st);const m=act==='idea'&&beat===4&&done||act==='today'&&stp===3;if(m&&act==='today'){W.map(1,0);st=setTimeout(()=>{if(act==='today'&&stp===3)W.map(1,1)},2300)}else W.map(m?1:0,1)}
  if(act==='idea'&&beat>=0)SC[beat](W);
+ if(act==='you')YOU[who](W);
  if(act==='today')SC[[0,1,3,4][Math.max(0,stp)]](W);
  if(act==='base'||act==='vision'||act==='measure'){W.view('tree');W.person(0,1);W.size(1)}
  if(act==='measure'){const s=total();W.levels(ans);W.size(.5+.5*Math.min(1,ans.filter(v=>v!=null).length/8));W.score(s);W.dawn(.12+.88*s/100)}
@@ -107,12 +113,12 @@ function onScroll(){const m=innerHeight*.52;let a=null,ix=0;acts.forEach((s,i)=>
  const sh=$('.sheet').getBoundingClientRect().top;sceneOn=sh>0;document.body.classList.toggle('insheet',sh<innerHeight*.75);if(W)W.run(sceneOn&&!document.hidden&&!still);
  const tr=today.getBoundingClientRect(),p=cl(-tr.top/(tr.height-innerHeight));cvT=p;setStep(Math.min(3,Math.round(p*3)));
  bar.style.transform='scaleX('+cl(scrollY/(document.documentElement.scrollHeight-innerHeight))+')';
- if(a){const r=$('#'+a).getBoundingClientRect(),f=cl((m-r.top)/r.height);pnT=cl((ix-1+f*.96)/(acts.length-1.04))}
+ if(a){const r=$('#'+a).getBoundingClientRect(),f=cl((m-r.top)/r.height);pnT=cl((ix-1+f-.52)/(acts.length-2))}
  if(a&&a!==act||!acts[0].dataset.k){acts[0].dataset.k=1;act=a||act;document.body.dataset.act=act;acts.forEach(s=>s.classList.toggle('on',s.id===act));mark(act==='measure'?total()/100:act==='idea'?MK[Math.max(0,beat)]:.5);if(act==='scale'&&!swept)setN(1);
   pb.forEach(x=>x.setAttribute('aria-current',x.hash==='#'+act));$$('.top nav a').forEach(x=>x.toggleAttribute('aria-current',x.hash==='#'+act));apply();if(still&&W){W.jump();W.step(.016,1)}}}
 addEventListener('scroll',onScroll,{passive:true});document.addEventListener('visibilitychange',onScroll);
 let rw=innerWidth,rh=innerHeight;addEventListener('resize',()=>{if(innerWidth===rw&&Math.abs(innerHeight-rh)<140)return;rw=innerWidth;rh=innerHeight;pnS=pnT;drawPath();if(!W)return;W.resize();apply();if(still){W.jump();W.step(.016,1)}});
-placeStops();setGoal(0);setMode(0);drawQ();setN(2030);setB(30);setPlay(playing);setStep(0);onScroll();drawCurve(0);cvS=0;pnS=pnT;drawPath();
+setWho(0);placeStops();setGoal(0);setMode(0);drawQ();setN(2030);setB(30);setPlay(playing);setStep(0);onScroll();drawCurve(0);cvS=0;pnS=pnT;drawPath();
 /* ---------- text first, scene after paint ---------- */
 function boot(){try{W=makeWorld($('#scene'),{still:rm,input:document.querySelector('main'),onTap(x,y){if(act!=='measure'){W.gust();return}const i=W.pick(x,y);if(i>=0)go(i)}});
   const raw=W;if(rm){const wrap=f=>(...a)=>{const r=f(...a);clearTimeout(boot.t);boot.t=setTimeout(()=>{raw.jump();raw.step(.016,1)},30);return r};['levels','score','hi','forest','view','map'].forEach(k=>{W[k]=wrap(W[k].bind(W))})}
