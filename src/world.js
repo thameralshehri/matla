@@ -105,7 +105,7 @@ export function makeWorld(canvas,opt={}){
  const drop=new THREE.Mesh(new THREE.SphereGeometry(.05,12,10),new THREE.MeshStandardMaterial({color:0xD98B2B,roughness:.32,emissive:0x8a4a10,emissiveIntensity:.4}));drop.visible=false;world.add(drop);let dv=0,gust=0,mx=0,my=0,MX=0,MY=0;
  const draw=()=>r.render(sc,cam);
  // state
- const S={dawn:0,size:.42,z:0,forest:0,score:0,fruit:0,map:0,wave:1,fig:0,rise:1,sad:0,ox:0,oy:0,cx:0,cy:1.45,cz:8.2,ty:1.72},G={...S};let yaw=.35,vy=0,drag=null,auto=1,W=1,Hh=1,on=true,last=0,tm=0,raf=0,hi=null,gz=-1,Q=Math.min(2,Math.max(small?1:1.5,devicePixelRatio||1)),acc=0,cnt=0,ups=0,locked=0;const Qmin=small?.9:1;
+ const S={dawn:0,size:.42,z:0,forest:0,score:0,fruit:0,map:0,wave:1,fig:0,rise:1,sad:0,ox:0,oy:0,cx:0,cy:1.45,cz:8.2,ty:1.72},G={...S};let yaw=.35,vy=0,drag=null,auto=1,W=1,Hh=1,on=true,last=0,tm=0,raf=0,hi=null,gz=-1,Q=small?Math.min(2,devicePixelRatio||1):2,acc=0,cnt=0,ups=0,locked=0;const Qmin=small?.9:1;
  const portrait=()=>W/Hh<.8;
  const api={levels(a){F.forEach((f,i)=>f.lv=a[i])},score(s){G.score=s;G.fruit=s>=80?1:0},dawn(v){G.dawn=v},size(v){G.size=v},
   view(n){const p=portrait();if(n.startsWith('globe')){api._y=null;vy=0;G.z=1;G.cy=p?-2:-1.5;G.cz=p?(n=='globe2'?(Hh<620?52:42):37):27;G.ty=p?-4.9:-3.9}else{G.z=0;G.cy=n=='close'?1.9:1.45;G.cz=p?(n=='far'?14.5:11.2):8.4;G.ty=1.75;G.forest=0}},forest(v){G.forest=v},map(m,w){G.map=m;if(w!=null)G.wave=w;if(w===0)S.wave=0},person(f,u,d=0){G.fig=f;G.rise=u;G.sad=d},get forestNow(){return S.forest},get scoreNow(){return S.score},
@@ -130,7 +130,7 @@ export function makeWorld(canvas,opt={}){
   gust*=Math.exp(-dt*1.1);U.uG.value=gust;mx=mix(mx,MX,k(2.2));my=mix(my,MY,k(2.2));bu.uT.value=tm;{const c=(tm*.55)%26-13;birds.position.set(c,4.35+Math.sin(tm*.13)*.3,-7);bu.uO.value=.85*cl(S.dawn*1.5-.5)*(1-S.z)*(1-S.fig)*ss(13,10,Math.abs(c));birds.visible=bu.uO.value>.01}
   if(drop.visible){dv-=dt*6;drop.position.y+=dv*dt;if(drop.position.y<.16){if(Math.abs(dv)<.7){drop.visible=false}else{dv=-dv*.38;drop.position.y=.16}}}shade.material.opacity=1-S.z*.6;
   cam.position.set(S.cx+mx*.42,S.cy-my*.2,S.cz);cam.lookAt(0,S.ty,0);cam.setViewOffset(W,Hh,S.ox*W,S.oy*Hh,W,Hh)}
- function loop(t){raf=0;if(!on)return;const raw=last?(t-last)/1000:.016,dt=Math.min(.05,raw);last=t;upd(dt);draw();if(!locked&&tm>1.2){acc+=raw;if(++cnt>=36){const a=acc/cnt;acc=cnt=0;if(a>.0205&&Q>Qmin){Q=Math.max(Qmin,Q*(a>.034?.72:.87));ups=9;resize()}else if(a<.0125&&ups<2&&Q<2){Q=Math.min(2,Q*1.12);ups++;resize()}}}raf=requestAnimationFrame(loop)}
+ function loop(t){raf=0;if(!on)return;const raw=last?(t-last)/1000:.016,dt=Math.min(.05,raw);last=t;upd(dt);draw();if(!locked&&tm>2){acc+=raw;if(++cnt>=36){const a=acc/cnt;acc=cnt=0;if(a>.0205&&Q>Qmin){Q=Math.max(Qmin,Q*(a>.034?.72:.87));ups=9;resize()}else if(a<.0125&&ups<2&&Q<2){Q=Math.min(2,Q*1.12);ups++;resize()}}}raf=requestAnimationFrame(loop)}
  const el=opt.input||canvas;el.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,input,.pan'))return;drag={x:e.clientX,y:e.clientY,m:0,t:e.timeStamp}});
  addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;drag.x=e.clientX;drag.m+=Math.abs(dx)+Math.abs(e.clientY-drag.y);drag.y=e.clientY;yaw+=dx*.0065;vy=dx*.0065/Math.max(.008,(e.timeStamp-drag.t)/1000);drag.t=e.timeStamp;api._y=null});
  const up=e=>{if(!drag)return;if(drag.m<8&&e.type=='pointerup')opt.onTap&&opt.onTap(e.clientX,e.clientY);if(e.timeStamp-drag.t>80)vy=0;vy=cl(vy,-4,4);drag=null};addEventListener('pointerup',up);addEventListener('pointercancel',up);
