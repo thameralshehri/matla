@@ -87,3 +87,6 @@ input[type=range]{appearance:none;-webkit-appearance:none;display:block;width:10
 @media(min-width:900px) and (max-height:760px){.pan h2{font-size:2rem}.pan .lead{font-size:1rem}body{font-size:17px}}
 @media(min-width:1120px){.top nav{display:flex}#lang{margin-inline-start:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.dl{gap:14px;text-align:start;padding-block:10px}.dl svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.dl span{display:grid;line-height:1.45}.dl small{font-weight:500;font-size:.88rem}@media(hover:hover){.dl svg path{transition:transform .25s var(--out)}.dl:hover svg path{transform:translateY(1.5px)}}
+.get{margin-top:26px;display:grid;gap:14px;justify-items:start}.get p{font-size:1.12rem;font-weight:500;max-width:52ch}@media(max-width:899px){.get .btn{width:100%}}
