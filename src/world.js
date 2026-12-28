@@ -50,7 +50,7 @@ export function makeWorld(canvas,opt={}){
  // light
  const sun=new THREE.DirectionalLight(0xFFCF8A,0);sc.add(sun);const hemi=new THREE.HemisphereLight(0x6F97DA,0x0A1A33,.7);sc.add(hemi);const key=new THREE.DirectionalLight(0xE6EEFC,.7);key.position.set(3,5,6);sc.add(key);
  // planet
- {const g=new THREE.IcosahedronGeometry(1,small?40:72),p=g.attributes.position,c=[],v=new V(),A=C('#15325E'),B=C('#7f6a3f');for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).normalize();const h=height(v);const w=surf(v);p.setXYZ(i,w.x,w.y,w.z);const k=A.clone().lerp(B,ss(.1,.4,h));c.push(k.r,k.g,k.b)}g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));
+ {const g=new THREE.IcosahedronGeometry(1,small?38:54),p=g.attributes.position,c=[],v=new V(),A=C('#15325E'),B=C('#7f6a3f');for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).normalize();const h=height(v);const w=surf(v);p.setXYZ(i,w.x,w.y,w.z);const k=A.clone().lerp(B,ss(.1,.4,h));c.push(k.r,k.g,k.b)}g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));
   g.deleteAttribute('normal');g.deleteAttribute('uv');const m=new Map(),ix=[],P=[],Cc=[];for(let i=0;i<p.count;i++){const k=p.getX(i).toFixed(3)+p.getY(i).toFixed(3)+p.getZ(i).toFixed(3);let j=m.get(k);if(j===undefined){j=P.length/3;m.set(k,j);P.push(p.getX(i),p.getY(i),p.getZ(i));Cc.push(c[i*3],c[i*3+1],c[i*3+2])}ix.push(j)}
   const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('color',new THREE.Float32BufferAttribute(Cc,3));G.setIndex(ix);G.computeVertexNormals();
   const M=new THREE.Mesh(G,sand());M.position.y=-R;world.add(M)}
