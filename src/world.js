@@ -1,8 +1,4 @@
 import * as THREE from 'three';
-import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js';
-import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js';
-import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
-import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
 const V=THREE.Vector3,C=h=>new THREE.Color(h),PI=Math.PI,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 const R=6;
 function rnd(s){return()=>{s=(s*16807)%2147483647;return s/2147483647}}
@@ -36,7 +32,7 @@ gl_FragColor=vec4(c*uDim,1.);
 
 export function makeWorld(canvas,opt={}){
  const small=matchMedia('(max-width:899px)').matches,rm=opt.still;
- const r=new THREE.WebGLRenderer({canvas,antialias:small,powerPreference:'high-performance'});r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.12;r.setClearColor(0x0A1A33);
+ const r=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.12;r.setClearColor(0x0A1A33);
  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,200),world=new THREE.Group();sc.add(world);
  const sunDir=new V(0,.1,-1).normalize(),U={uSun:{value:sunDir},uDawn:{value:0},uTime:{value:0},uG:{value:0}};
  // sky
@@ -44,11 +40,11 @@ export function makeWorld(canvas,opt={}){
  fragmentShader:`uniform vec3 uSun;uniform float uDawn,uZ,uR;varying vec3 d;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
  void main(){vec3 v=normalize(d);float y=v.y*.5+.5;vec3 n0=vec3(.0045,.0085,.019),n1=vec3(.009,.022,.056);vec3 c=mix(n1,n0,smoothstep(.45,.85,y));
  vec3 dw=mix(vec3(.30,.135,.04),vec3(.03,.075,.18),smoothstep(-.04,.3,v.y));dw=mix(dw,vec3(.008,.02,.055),smoothstep(.18,.72,v.y));float s=max(dot(v,uSun),0.);
- float near=.25+.75*pow(s,2.);c=mix(c,dw*near+n1*.8,uDawn*(1.-uZ*.93));c+=vec3(1.,.6,.24)*(pow(s,14.)*.1+pow(s,120.)*.3*uR)*uDawn*(1.-uZ*.8);c+=vec3(1.,.86,.6)*(smoothstep(.9978,.9986,s)+pow(s,420.)*.55)*1.5*uR*min(uDawn*1.6,1.)*(1.-uZ);
+ float near=.25+.75*pow(s,2.);c=mix(c,dw*near+n1*.8,uDawn*(1.-uZ*.93));c+=vec3(1.,.6,.24)*(pow(s,14.)*.1+pow(s,120.)*.42*uR+pow(s,34.)*.12)*uDawn*(1.-uZ*.8);c+=vec3(1.,.86,.6)*(smoothstep(.9978,.9986,s)+pow(s,420.)*.55)*1.5*uR*min(uDawn*1.6,1.)*(1.-uZ);
  gl_FragColor=vec4(c+(h(gl_FragCoord.xy)-.5)*.004,1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
-}`}));sc.add(sky);
+}`}));sky.renderOrder=5;sc.add(sky);
  {const g=new THREE.BufferGeometry(),a=[],q=rnd(11);for(let i=0;i<900;i++){const v=new V(q()*2-1,q()*1.5-.5,q()*2-1).normalize().multiplyScalar(80);a.push(v.x,v.y,v.z)}g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));var stars=new THREE.Points(g,new THREE.PointsMaterial({color:0xBFD0EC,size:small?.24:.2,transparent:true,opacity:.8,depthWrite:false}));sc.add(stars)}
  // light
  const sun=new THREE.DirectionalLight(0xFFCF8A,0);sc.add(sun);const hemi=new THREE.HemisphereLight(0x6F97DA,0x0A1A33,.7);sc.add(hemi);const key=new THREE.DirectionalLight(0xE6EEFC,.7);key.position.set(3,5,6);sc.add(key);
@@ -97,20 +93,20 @@ export function makeWorld(canvas,opt={}){
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('aO',new THREE.Float32BufferAttribute(A,3));g.setAttribute('aK',new THREE.Float32BufferAttribute(K,1));
   var birds=new THREE.Mesh(g,new THREE.ShaderMaterial({side:THREE.DoubleSide,transparent:true,depthWrite:false,uniforms:bu,vertexShader:'attribute vec3 aO;attribute float aK;uniform float uT;void main(){vec3 p=position;float w=abs(p.z),f=sin(uT*5.2+aK)*(.55+.45*sin(uT*.6+aK*.4));p.y+=f*w*.55;p.z*=1.-abs(f)*.16;p+=aO;p.y+=sin(uT*.8+aK)*.07;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',fragmentShader:'uniform float uO;void main(){gl_FragColor=vec4(.03,.055,.12,uO);}'}));birds.frustumCulled=false;birds.scale.setScalar(.42);sc.add(birds)}
  const drop=new THREE.Mesh(new THREE.SphereGeometry(.05,12,10),new THREE.MeshStandardMaterial({color:0xD98B2B,roughness:.32,emissive:0x8a4a10,emissiveIntensity:.4}));drop.visible=false;world.add(drop);let dv=0,gust=0,mx=0,my=0,MX=0,MY=0;
- const rt=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:4}),comp=new EffectComposer(r,rt);let lite=small;const draw=()=>lite?r.render(sc,cam):comp.render();comp.addPass(new RenderPass(sc,cam));const bloom=new UnrealBloomPass(new THREE.Vector2(256,256),small?.2:.24,.55,.86);const bs=bloom.setSize.bind(bloom);bloom.setSize=(w,h)=>bs(Math.max(2,w>>1),Math.max(2,h>>1));comp.addPass(bloom);comp.addPass(new OutputPass());
+ const draw=()=>r.render(sc,cam);
  // state
  const S={dawn:0,size:.42,z:0,forest:0,score:0,fruit:0,fig:0,rise:1,sad:0,ox:0,oy:0,cx:0,cy:1.45,cz:8.2,ty:1.72},G={...S};let yaw=.35,vy=0,drag=null,auto=1,W=1,Hh=1,on=true,last=0,tm=0,raf=0,hi=null,gz=-1,Q=Math.min(2,Math.max(small?1:1.5,devicePixelRatio||1)),acc=0,cnt=0,ups=0,locked=0;const Qmin=small?.9:1;
  const portrait=()=>W/Hh<.8;
  const api={levels(a){F.forEach((f,i)=>f.lv=a[i])},score(s){G.score=s;G.fruit=s>=80?1:0},dawn(v){G.dawn=v},size(v){G.size=v},
   view(n){const p=portrait();if(n.startsWith('globe')){api._y=null;vy=0;G.z=1;G.cy=p?-2:-1.5;G.cz=p?(n=='globe2'?(Hh<620?52:42):37):27;G.ty=p?-4.9:-3.9}else{G.z=0;G.cy=n=='close'?1.9:1.45;G.cz=p?(n=='far'?14.5:11.2):8.4;G.ty=1.75;G.forest=0}},forest(v){G.forest=v},person(f,u,d=0){G.fig=f;G.rise=u;G.sad=d},get forestNow(){return S.forest},get scoreNow(){return S.score},
   offset(x,y){G.ox=x;G.oy=y},gust(){gust=Math.min(1.5,gust+1);if(S.fruit>.5&&!drop.visible){const a=Math.random()*6.28;drop.position.set(crown.position.x+Math.cos(a)*.36,H-.45,Math.sin(a)*.36);dv=0;drop.visible=true}},mouse(x,y){MX=x;MY=y},
-  quality:()=>({q:+Q.toFixed(2),lite,w:canvas.width,h:canvas.height}),lock(v){locked=1;Q=v;resize()},
+  quality:()=>({q:+Q.toFixed(2),w:canvas.width,h:canvas.height}),lock(v){locked=1;Q=v;resize()},
   snap(w,h){const o={...S},rn=on;on=false;S.ox=S.oy=0;S.cz=8.7;S.ty=1.75;S.cy=1.45;S.z=0;r.setPixelRatio(1);r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const oW=W,oH=Hh;W=w;Hh=h;upd(0);r.render(sc,cam);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(canvas,0,0);W=oW;Hh=oH;Object.assign(S,o);on=rn;resize();upd(0);draw();return c},hi(l){hi=l},spin(v){auto=v},
   jump(){Object.assign(S,G);if(G.z)yaw=0;F.forEach(f=>{const t=f.lv==null?NUL:LV[f.lv];f.L=t.L;f.k=t.k;f.g=t.g;f.ca.set(t.a);f.cb.set(t.b);f.E=f.lv==null?1.45:f.e;f.d=!hi||hi.includes(F.indexOf(f))?1:.2})},
   focus(i){if(G.z)return;const a=F[i].h.rotation.y;let t=PI/2-a+.25;while(t-yaw>PI)t-=2*PI;while(t-yaw<-PI)t+=2*PI;api._y=t},
   pick(x,y){const b=canvas.getBoundingClientRect();let best=-1,bd=70;F.forEach((f,i)=>{const L=f.L,k=Math.max(f.k,.05),t=.62,e=f.E-k*t,v=new V((Math.sin(f.E)-Math.sin(e))/k*L,(Math.cos(e)-Math.cos(f.E))/k*L,0);f.h.localToWorld(v);const z=v.distanceTo(cam.position);v.project(cam);const d=Math.hypot((v.x*.5+.5)*b.width+b.left-x,(-v.y*.5+.5)*b.height+b.top-y)+z*3;if(d<bd+24){if(d<bd){bd=d;best=i}}});return best},
   run(v){on=v;if(v&&!raf){last=0;raf=requestAnimationFrame(loop)}},resize,step(dt,n=1){for(let i=0;i<n;i++)upd(dt);draw()},_y:null};
- function resize(){const b=canvas.parentElement.getBoundingClientRect();W=Math.max(2,b.width|0);Hh=Math.max(2,b.height|0);const cap=small?3.2e6:7.5e6,d=Math.min(Q,Math.sqrt(cap/(W*Hh)));r.setPixelRatio(d);r.setSize(W,Hh,false);comp.setPixelRatio(d);comp.setSize(W,Hh);cam.aspect=W/Hh;cam.updateProjectionMatrix()}
+ function resize(){const b=canvas.parentElement.getBoundingClientRect();W=Math.max(2,b.width|0);Hh=Math.max(2,b.height|0);const cap=small?3.2e6:7.5e6,d=Math.min(Q,Math.sqrt(cap/(W*Hh)));r.setPixelRatio(d);r.setSize(W,Hh,false);cam.aspect=W/Hh;cam.updateProjectionMatrix()}
  const gC=C('#E9CC85'),dC=C('#22406f'),tc=new THREE.Color();
  function upd(dt){tm+=rm?0:dt;const k=(s)=>1-Math.exp(-dt*s);for(const n in S)S[n]=mix(S[n],G[n],k(n=='score'?3.2:n=='forest'?1.5:n=='rise'?1.25:n=='fig'?2.6:n[0]=='c'||n=='ty'||n=='z'?1.7:2.4));
   if(api._y!=null&&!drag){yaw=mix(yaw,api._y,k(3));if(Math.abs(yaw-api._y)<.01)api._y=null}else if(!drag){yaw+=vy*dt;vy*=Math.exp(-dt*2.6);if(S.z>.02||G.z){const t=Math.round(yaw/(2*PI))*2*PI+(rm?0:Math.sin(tm*.35)*.16);yaw=mix(yaw,t,k(1.6))}else if(!rm)yaw+=auto*dt*.09}
@@ -124,7 +120,7 @@ export function makeWorld(canvas,opt={}){
   gust*=Math.exp(-dt*1.1);U.uG.value=gust;mx=mix(mx,MX,k(2.2));my=mix(my,MY,k(2.2));bu.uT.value=tm;{const c=(tm*.55)%26-13;birds.position.set(c,4.35+Math.sin(tm*.13)*.3,-7);bu.uO.value=.85*cl(S.dawn*1.5-.5)*(1-S.z)*(1-S.fig)*ss(13,10,Math.abs(c));birds.visible=bu.uO.value>.01}
   if(drop.visible){dv-=dt*6;drop.position.y+=dv*dt;if(drop.position.y<.16){if(Math.abs(dv)<.7){drop.visible=false}else{dv=-dv*.38;drop.position.y=.16}}}shade.material.opacity=1-S.z*.6;
   cam.position.set(S.cx+mx*.42,S.cy-my*.2,S.cz);cam.lookAt(0,S.ty,0);cam.setViewOffset(W,Hh,S.ox*W,S.oy*Hh,W,Hh)}
- function loop(t){raf=0;if(!on)return;const raw=last?(t-last)/1000:.016,dt=Math.min(.05,raw);last=t;upd(dt);draw();if(!locked&&tm>1.2){acc+=raw;if(++cnt>=36){const a=acc/cnt;acc=cnt=0;if(a>.0205&&Q>Qmin){Q=Math.max(Qmin,Q*(a>.034?.72:.87));ups=9;resize()}else if(a>.03&&!lite){lite=true;resize()}else if(a<.0125&&ups<2&&Q<2&&!small){Q=Math.min(2,Q*1.12);ups++;resize()}}}raf=requestAnimationFrame(loop)}
+ function loop(t){raf=0;if(!on)return;const raw=last?(t-last)/1000:.016,dt=Math.min(.05,raw);last=t;upd(dt);draw();if(!locked&&tm>1.2){acc+=raw;if(++cnt>=36){const a=acc/cnt;acc=cnt=0;if(a>.0205&&Q>Qmin){Q=Math.max(Qmin,Q*(a>.034?.72:.87));ups=9;resize()}else if(a<.0125&&ups<2&&Q<2){Q=Math.min(2,Q*1.12);ups++;resize()}}}raf=requestAnimationFrame(loop)}
  const el=opt.input||canvas;el.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,input,.pan'))return;drag={x:e.clientX,y:e.clientY,m:0,t:e.timeStamp}});
  addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;drag.x=e.clientX;drag.m+=Math.abs(dx)+Math.abs(e.clientY-drag.y);drag.y=e.clientY;yaw+=dx*.0065;vy=dx*.0065/Math.max(.008,(e.timeStamp-drag.t)/1000);drag.t=e.timeStamp;api._y=null});
  const up=e=>{if(!drag)return;if(drag.m<8&&e.type=='pointerup')opt.onTap&&opt.onTap(e.clientX,e.clientY);if(e.timeStamp-drag.t>80)vy=0;vy=cl(vy,-4,4);drag=null};addEventListener('pointerup',up);addEventListener('pointercancel',up);
