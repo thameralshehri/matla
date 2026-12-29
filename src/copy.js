@@ -37,6 +37,33 @@ export const WHO=[
 [['بس مار','حياك! بس بكرة يا إنك جديد عند أحد، يا إن أحد جديد عندك.'],['Just passing by','Welcome! But tomorrow you will be new somewhere, or someone will be new with you.']]];
 // what one indicator does: label, four things, and the Vision objective it feeds
 export const GOALS=[
-{n:'4',t:['زيادة معدلات التوظيف','Increase employment'],a:['يقيس','Measures'],s:[['جاهزية أول يوم','وضوح المطلوب منه','علاقته بمديره وفريقه','كم واحد ترك بدري'],['Day-one readiness','How clear the role is','Ties with manager and team','How many left early']],k:[3,5,13,15]},
-{n:'5.2.3',t:['تحسين إنتاجية موظفي الحكومة','Improve productivity of government employees'],a:['يحسّن','Improves'],s:[['بيئة العمل','شغل المدير مع فريقه','سرعة إنجاز الموظف','تجربة الفروع البعيدة'],['The workplace','How managers lead','How fast people deliver','Life in remote branches']],k:[8,6,9,16,11]},
-{n:'2',t:['تمكين حياة عامرة وصحية','Enable a fulfilling and healthy life'],a:['يحافظ على','Protects'],s:[['الموظف في وظيفته','راحته النفسية','خبرة الفريق','وقت وتكلفة التوظيف'],['People in their jobs','Their peace of mind','Team know-how','Hiring time and cost']],k:[12,10,18,7,14]}];
+{n:0,t:['بيئة عمل يبقى فيها الموظف','A workplace people stay in'],a:['داخل الجهة','Inside one employer'],s:[['تعرف درجتها','تصلح أضعف نقطة','موظفها يبقى','ما ترجع تدوّر بديل'],['Knows its score','Fixes its weakest point','Its people stay','No need to refill the job']],k:[3,5,13,15]},
+{n:0,t:['منافسة ترفع بيئات العمل كلها','Competition that lifts every workplace'],a:['بين الجهات','Between employers'],s:[['تقارن نفسها بمثيلتها','تتنافس على التحسّن','تتبادل اللي نجح','الموظف يختار الأفضل'],['Compares with its peers','Competes on improvement','Shares what worked','People choose the best']],k:[8,6,9,16,11]},
+{n:'4',t:['زيادة معدلات التوظيف','Increase employment'],a:['رؤية 2030','Vision 2030'],s:[['وظايف تثبت','ناس أقل ترجع تدوّر','شباب ينجحون في أول وظيفة','بيئة عمل صحية'],['Jobs that last','Fewer people searching again','Youth who succeed early','Healthier workplaces']],k:[12,10,18,7,14,17]}];
+
+// what people say -> what is behind it: [who, line, behind]
+export const SAYS=[
+[['موظف جديد','لي أسبوع، وما استلمت جهازي.','محد جهّز لوصوله. فأول انطباع أخذه: وجودي مو مهم.'],['New hire','A week in, and still no laptop.','Nobody prepared for the arrival. The first impression: I do not matter.']],
+[['موظف جديد','ما أدري وش المطلوب مني بالضبط.','أهدافه ما انكتبت. يشتغل ويخمّن، ويخاف من التقييم.'],['New hire','I am not sure what is expected of me.','No written goals. They guess, and fear the review.']],
+[['المدير','توّنا موظفينه! ليش ترك؟','محد سأله وهو موجود. السبب كان واضح من أول شهر.'],['Manager','We just hired them! Why did they leave?','Nobody asked while they were here. The reason was clear in month one.']],
+[['الموارد البشرية','رجعنا ندوّر لنفس الوظيفة.','نفس السبب يتكرر، لأن محد سجّله ولا قاسه.'],['HR','We are hiring for the same job again.','The same cause repeats, because nobody recorded or measured it.']],
+[['أهله','ترك الوظيفة، يقول ما ارتحت.','«ما ارتحت» وراها شي نقدر نعرفه، لو سألنا بدري.'],['Family','They quit. They said it did not feel right.','Behind that line is something we could have known by asking early.']]];
+export const GROW=[
+[['أول يوم','جهازه مو جاهز، ومحد استقبله.'],['Day one','No laptop, and nobody to greet them.']],
+[['أول شهر','يحس إنه غلطان يوم قبل العرض.'],['Month one','They feel accepting was a mistake.']],
+[['قبل 180 يوم','يترك.'],['Before day 180','They leave.']],
+[['الفريق','يشيل شغله، ويتعب. وممكن غيره يلحقه.'],['The team','Carries the extra work. Others may follow.']],
+[['الجهة','ترجع تدوّر، وتدرّب، وتدفع من جديد.'],['The employer','Searches, trains and pays all over again.']],
+[['البلد','توظف واحد، ورجع يدوّر. وما فيه رقم يقول لنا كم مثله.'],['The country','Someone was hired, and is searching again. No number tells us how many.']]];
+export const HOW=[
+[['نسأل','الجهة تجاوب عن 20 شي بسيط: الجهاز جاهز؟ الأهداف واضحة؟ مديره استقبله؟ ونسأل الموظف نفسه عشان نتأكد.'],['Ask','The employer answers 20 simple things. Laptop ready? Goals clear? Did the manager greet them? Then we ask the new hire too, to be sure.']],
+[['نعطيها درجة','من 100، ومعها أضعف نقطة عندها. يعني تعرف وش تصلح أول.'],['Score','Out of 100, with the weakest point shown. So they know what to fix first.']],
+[['تصلح، ونقيس','كم واحد ترك قبل 180 يوم؟ لو نزل الرقم، يعني فعلاً تحسّنت.'],['Fix, then measure','How many left before day 180? If the number falls, things really improved.']]];
+// [short name, what it reveals, what gets fixed, practice indexes to light up]
+export const BR=[
+[['الفروع البعيدة','موظف الفرع ياخذ أقل من موظف المقر.','نفس التهيئة للكل، وين ما كانوا.'],['Remote branches','Branch staff get less than head office.','The same onboarding, wherever they are.'],[16]],
+[['المدراء','الجدد يطلعون من إدارة وحدة أكثر من غيرها.','ندعم المدير، بدل ما نبدّل الموظفين.'],['Managers','New hires keep leaving one department.','Support the manager instead of replacing people.'],[13,6]],
+[['وصف الوظيفة','الوظيفة اللي استلمها غير اللي انوصفت له.','إعلان صادق، ومرشح يعرف وين داخل.'],['Job ads','The job is not the one that was described.','An honest ad, and a candidate who knows what to expect.'],[4]],
+[['الضغط النفسي','موظف مضغوط من أول شهر، وساكت.','أحد يسمعه بدري، قبل ما يتعب.'],['Pressure','Someone under stress from month one, and silent.','They are heard early, before it wears them down.'],[11,12]],
+[['حديث التخرج','أول وظيفة له، والكل يفترض إنه يعرف.','أحد يمسك بيده، وما يضيع أول فرصة.'],['Graduates','A first job, and everyone assumes they know.','Someone guides them, so the first chance is not lost.'],[17]],
+[['التوطين','ننشغل بكم سعودي توظف، وننسى كم واحد بقى.','النجاح يصير بالبقاء، مو بالتوظيف بس.'],['Saudization','We focus on how many Saudis were hired, not how many stayed.','Success means staying, not only hiring.'],[8,15]]];

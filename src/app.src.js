@@ -1,4 +1,4 @@
-import {makeWorld} from './world.js';import {Q,GOALS,WHO,DAYS} from './copy.js';
+import {makeWorld} from './world.js';import {Q,GOALS,DAYS,SAYS,GROW,HOW,BR} from './copy.js';
 const en=document.documentElement.lang==='en',t=(a,e)=>en?e:a,SX=en?-1:1,I=en?1:0;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],rm=matchMedia('(prefers-reduced-motion:reduce)').matches,mob=()=>innerWidth<900,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 document.documentElement.classList.add('js');
@@ -10,7 +10,7 @@ const QK=[3,5,11,13,16],ALL=NONE.map((_,i)=>i);let set=QK;const total=()=>Math.r
 function setMode(v){pro=v;document.body.dataset.pro=v;$$('.mode [data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===v));if($('#q').firstChild&&cur<20)drawQ()}
 $$('.mode [data-m]').forEach(b=>b.onclick=()=>setMode(+b.dataset.m));
 /* ---------- story ---------- */
-const S5=t(['موظف جديد، وهذا يومه الأول.','محد استقبله؟ ينطفي.','استقبلوه صح؟ يطلع.','مطلع يقيس هالفرق، ويقول وش نصلح.','جهات تتحسن، وموظف يبقى، ورؤية تقرب.'],['A new employee, on their first day.','Nobody there? The spark goes out.','Welcomed well? They rise.','Matla measures that difference, and shows what to fix.','Employers improve, people stay, and the Vision gets closer.']);
+const S5=t(['كل يوم، فيه أحد يبدأ وظيفة جديدة.','وبعضهم يوصل، ومحد جاهز له. فيترك بدري.','ولو استقبلوه صح، يبقى ويطلع.','مطلع يقيس هالفرق بدرجة من 100.','عشان كل جهة تعرف وش تصلح.'],['Every day, someone starts a new job.','Some arrive to find nobody ready. So they leave early.','Welcomed well, they stay and rise.','Matla measures that difference, with a score out of 100.','So every employer knows what to fix.']);
 const SC=[w=>{w.view('tree');w.levels(NONE);w.size(.4);w.person(1,0,0);w.score(50);w.dawn(.42)},w=>{w.view('tree');w.levels(NONE);w.size(.4);w.person(1,0,1);w.score(0);w.dawn(0)},w=>{w.view('tree');w.levels(FULL);w.size(1);w.person(0,1,0);w.score(100);w.dawn(1)},w=>{w.view('tree');w.levels(SAMPLE);w.size(1);w.person(0,1,0);w.score(62);w.dawn(.72)},w=>{w.view('globe');w.levels(FULL);w.size(1);w.person(0,1,0);w.score(100);w.forest(1)}],MK=[.5,0,1,.62,1];
 let st=0;const D=4000;let el=0,playing=!rm,lastT=0;
 const cap=$('#cap'),segs=$$('#segs button'),pp=$('#pp');
@@ -23,13 +23,20 @@ function tick(n){const dt=Math.min(100,n-(lastT||n));lastT=n;if(playing&&act==='
  requestAnimationFrame(tick)}
 segs.forEach((b,i)=>b.onclick=()=>{el=i*D;done=false;setBeat(i);if(rm)segs[i].firstChild.style.transform='scaleX(1)'});
 pp.onclick=()=>{if(done){el=0;done=false;beat=-1;setBeat(0);setPlay(true)}else setPlay(!playing)};
-/* ---------- why should I read this ---------- */
-let who=0;const wb=$('#who'),wy=$('#why');
-WHO.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.textContent=w[I][0];b.onclick=()=>setWho(i);wb.append(b)});
-function setWho(i){who=i;[...wb.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));wy.classList.remove('in');void wy.offsetWidth;wy.textContent=WHO[i][I][1];wy.classList.add('in');if(W&&act==='you')apply()}
-const YOU=[w=>{SC[3](w)},w=>{SC[0](w)},w=>{w.view('tree');w.levels(FULL.map((_,i)=>i%3?0:3));w.size(1);w.person(0,1,0);w.score(35);w.dawn(.35)},w=>{w.view('tree');w.levels(FULL);w.size(.42);w.person(0,1,0);w.score(20);w.dawn(.9)},w=>{w.view('tree');w.levels(FULL);w.size(.62);w.person(0,1,0);w.score(50);w.dawn(.8)},w=>{SC[4](w)},w=>{SC[2](w)},w=>{SC[0](w)}];
+/* ---------- hear it, watch it grow, solve it, find more ---------- */
+let sy=0,gi=0,hi=0,bi=0;const swap=(e,h)=>{e.classList.remove('in');void e.offsetWidth;e.innerHTML=h;e.classList.add('in')},press=(p,i)=>[...p.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j)),re=x=>{if(W&&act===x)apply()};
+const mk=(p,L,h,f)=>L.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=h(x[I],i);b.onclick=()=>f(i);p.append(b)});
+function setSay(i){sy=i;press($('#says'),i);swap($('#saw'),'<b>'+t('وش وراها؟','What is behind it?')+'</b>'+SAYS[i][I][2]);re('hear')}
+mk($('#says'),SAYS,x=>'<small>'+x[0]+'</small>'+x[1],setSay);
+$('#gr').innerHTML=GROW.map((g,i)=>'<li style="--w:'+(50+i*10)+'%"><b>'+g[I][0]+'</b><span>'+g[I][1]+'</span></li>').join('');
+function setGrow(i){gi=i;[...$('#gr').children].forEach((e,k)=>{e.classList.toggle('up',k<=i);e.inert=k>i});$('#gn').textContent=i<5?t('وبعدين؟','And then?'):t('عيدها','Replay');re('grow')}
+$('#gn').onclick=()=>setGrow((gi+1)%6);
+function setHow(i){hi=i;press($('#hw'),i);re('how')}
+mk($('#hw'),HOW,(x,i)=>'<i>'+(i+1)+'</i><span><b>'+x[0]+'</b>'+x[1]+'</span>',setHow);
+function setBr(i){bi=i;press($('#bc'),i);const x=BR[i][I];swap($('#bi'),'<p><b>'+t('يكشف','It reveals')+'</b>'+x[1]+'</p><p><b>'+t('فنصلح','So we fix')+'</b>'+x[2]+'</p>');re('branch')}
+mk($('#bc'),BR,x=>x[0],setBr);
 /* ---------- one employee, two welcomes ---------- */
-let way=0,dayI=0,jT=0,jDone=false,dnv=1;const jd=$('#jd'),dq=$('#dq'),dn=$('#dn'),wa=$$('#ways button');
+let way=1,dayI=0,jT=0,jDone=false,dnv=1;const jd=$('#jd'),dq=$('#dq'),dn=$('#dn'),wa=$$('#ways button');
 function setDay(i,w=way){const ch=i!==dayI||w!==way||!dq.textContent;dayI=i;way=w;jd.value=i;wa.forEach((b,j)=>b.setAttribute('aria-pressed',j===w));$('#journey').dataset.way=w;const D=DAYS[i],from=dnv,to=D[0],t0=performance.now();jd.setAttribute('aria-valuetext',t('اليوم ','Day ')+to);
  (function run(n){const k=rm?1:cl((n-t0)/450);dnv=Math.round(from+(to-from)*k);dn.textContent=dnv;if(k<1&&dayI===i)requestAnimationFrame(run)})(performance.now());
  if(ch){dq.classList.remove('in');void dq.offsetWidth;dq.textContent=D[1+I][w];dq.classList.add('in')}if(W&&act==='journey')apply()}
@@ -68,7 +75,7 @@ function drawQ(){const i=cur,all=set.every(k=>ans[k]!=null);
 const gl=$('#goals');
 GOALS.forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.textContent=g.a[I];b.onclick=()=>setGoal(i);gl.append(b)});
 function setGoal(i){goal=i;const g=GOALS[i];[...gl.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- $('#gd').innerHTML='<ul class="have">'+g.s[I].map((x,k)=>'<li style="--i:'+k+'">'+x+'</li>').join('')+'</ul><p class="obj"><b>'+t('هدف الرؤية ','Vision objective ')+g.n+'</b>'+g.t[I]+'</p><p class="fine">'+t('هذا منطق الفكرة، والقياس هو اللي يثبته.','This is the logic of the idea. Measurement is what proves it.')+'</p>';if(W&&act==='vision')apply()}
+ $('#gd').innerHTML='<ul class="have">'+g.s[I].map((x,k)=>'<li style="--i:'+k+'">'+x+'</li>').join('')+'</ul><p class="obj"><b>'+(g.n?t('يدعم هدف الرؤية ','Supports Vision objective ')+g.n:t('النتيجة','The result'))+'</b>'+g.t[I]+'</p><p class="fine">'+t('هذا منطق الفكرة، والقياس هو اللي يثبته.','This is the logic of the idea. Measurement is what proves it.')+'</p>';if(W&&act==='vision')apply()}
 /* ---------- baseline ---------- */
 const bs=$('#bs'),BASE=40;let ba=null,bDone=false;
 const wd=d=>d%100===0?d+' موظف زيادة':d===10?'10 موظفين زيادة':d+' موظف زيادة';
@@ -115,16 +122,19 @@ const acts=$$('.act'),path=$('.path'),pb=$$('.path a'),psun=$('#psun');let pnT=0
 const edge=y=>{const h=innerHeight-68,b=Math.min(130,innerWidth*.075),k=(y-h/2)/(h/2);return b*(1-Math.sqrt(Math.max(0,1-k*k)))};
 function drawPath(){if(mob())return;const h=innerHeight-68,at=p=>{const y=h*(.24+.52*p);return[y,edge(y)]};pb.forEach((a,i)=>{const[y,x]=at(i/(pb.length-1));a.style.top=y+'px';a.style.insetInlineEnd=x+'px'});const[y,x]=at(cl(pnS));psun.style.transform='translate('+(en?-x:x)+'px,'+y+'px)'}
 /* ---------- scene per act ---------- */
-let ck=0;
+const YOUH=w=>{w.view('tree');w.levels(NONE);w.size(.4);w.person(1,0,1);w.score(12);w.dawn(.2)};let ck=0;
 function layout(){if(!W)return;const m=mob();clearTimeout(ck);if(act==='idea'||m)W.clip(null);else ck=setTimeout(()=>{const w=innerWidth*.52,a=Math.min(130,innerWidth*.075)+4,v=document.documentElement.clientWidth-w+a;W.clip(en?[w-a,v]:[0,v])},rm?0:1000);
  if(act==='idea'){m?(W.fit(.62,1),W.offset(0,-.03)):(W.fit(.7,.5),W.offset(SX*.22,-.02));return}
  if(!m){W.fit(.8,.44);W.offset(SX*.265,-.01);return}
  const H=innerHeight-68,pn=$('#'+act+' .pan').offsetHeight,v=cl((H-pn+14)/H,.24,.7);W.fit(v,1);W.offset(0,.5-v/2)}
-function apply(){if(!W)return;layout();W.hi(null);if(act!=='scale'){clearTimeout(st);const m=act==='idea'&&beat===4&&done||act==='today'&&stp===3;if(m&&act==='today'){W.map(1,0);st=setTimeout(()=>{if(act==='today'&&stp===3)W.map(1,1)},2300)}else W.map(m?1:0,1)}
+function apply(){if(!W)return;layout();W.hi(null);if(act!=='scale'){clearTimeout(st);const m=act==='idea'&&beat===4&&done||false;if(m&&act==='today'){W.map(1,0);st=setTimeout(()=>{if(act==='today'&&stp===3)W.map(1,1)},2300)}else W.map(m?1:0,1)}
  if(act==='idea'&&beat>=0)SC[beat](W);
- if(act==='you')YOU[who](W);
+ if(act==='hear')YOUH(W);
+ if(act==='grow'){W.view('tree');W.person(gi<2?1:0,gi>1?1:0,gi<2?1:0);W.levels(gi<2?NONE:FULL.map((_,k)=>gi>=4?null:k%(gi+1)?0:1));W.size(gi<2?.4:.5);W.score([20,12,6,4,2,0][gi]);W.dawn([.35,.25,.16,.1,.05,0][gi])}
+ if(act==='how'){W.view('tree');W.person(0,1,0);W.levels(hi===0?NONE:hi===1?SAMPLE:FULL);W.size([.5,.8,1][hi]);W.score([20,62,100][hi]);W.dawn([.35,.62,1][hi])}
+ if(act==='branch'){W.view('tree');W.person(0,1,0);W.levels(FULL);W.size(1);W.score(80);W.dawn(.75);W.hi(BR[bi][2]);W.focus(BR[bi][2][0])}
  if(act==='journey'){sceneJ();demoJ()}
- if(act==='today')SC[[0,1,3,4][Math.max(0,stp)]](W);
+ if(act==='today')SC[[0,1,1,2][Math.max(0,stp)]](W);
  if(act==='base'||act==='vision'||act==='measure'){W.view('tree');W.person(0,1);W.size(1)}
  if(act==='measure'){const s=total();W.levels(ans);W.size(.5+.5*Math.min(1,ans.filter(v=>v!=null).length/8));W.score(s);W.dawn(.12+.88*s/100)}
  if(act==='base'){sceneB(70-Math.round(+bs.value));demoB()}
@@ -140,7 +150,7 @@ function onScroll(){const m=innerHeight*.52;let a=null,ix=0;acts.forEach((s,i)=>
   pb.forEach(x=>x.setAttribute('aria-current',x.hash==='#'+act));$$('.top nav a').forEach(x=>x.toggleAttribute('aria-current',x.hash==='#'+act));apply();if(still&&W){W.jump();W.step(.016,1)}}}
 addEventListener('scroll',onScroll,{passive:true});document.addEventListener('visibilitychange',onScroll);
 let rw=innerWidth,rh=innerHeight;addEventListener('resize',()=>{if(innerWidth===rw&&Math.abs(innerHeight-rh)<140)return;rw=innerWidth;rh=innerHeight;pnS=pnT;drawPath();if(!W)return;W.resize();apply();if(still){W.jump();W.step(.016,1)}});
-setWho(0);setDay(0);placeStops();setGoal(0);setMode(0);cur=QK[0];drawQ();setN(2030);setB(30);setPlay(playing);setStep(0);onScroll();drawCurve(0);cvS=0;pnS=pnT;drawPath();
+setSay(0);setGrow(0);setHow(0);setBr(0);setDay(0);placeStops();setGoal(0);setMode(0);cur=QK[0];drawQ();setN(2030);setB(30);setPlay(playing);setStep(0);onScroll();drawCurve(0);cvS=0;pnS=pnT;drawPath();
 /* ---------- text first, scene after paint ---------- */
 function boot(){try{W=makeWorld($('#scene'),{land:(en?'../':'')+'img/land.webp',onTex(){if(still&&W){W.jump();W.step(.016,1)}},still:rm,input:document.querySelector('main'),onTap(x,y){if(act!=='measure'){W.gust();return}const i=W.pick(x,y);if(i>=0){if(!set.includes(i))set=ALL;go(i)}}});
   const raw=W;if(rm){const wrap=f=>(...a)=>{const r=f(...a);clearTimeout(boot.t);boot.t=setTimeout(()=>{raw.jump();raw.step(.016,1)},30);return r};['levels','score','hi','forest','view','map'].forEach(k=>{W[k]=wrap(W[k].bind(W))})}
