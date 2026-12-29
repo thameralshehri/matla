@@ -5,7 +5,7 @@ document.documentElement.classList.add('js');
 const LV=t(['ما هو موجود','على حسب الشخص','موثّق','مطبّق ونقيسه'],['Not in place','Depends on the person','Documented','Applied and measured']),AX=t(['الامتثال','الوضوح','الثقافة','الارتباط','الواقع السعودي'],['Compliance','Clarity','Culture','Connection','Saudi context']);
 const SAMPLE=[3,3,2,2,3,1,1,2,1,2,2,1,2,3,2,2,0,2,2,1],FULL=Array(20).fill(3),NONE=Array(20).fill(null);
 let ans=NONE.slice(),cur=0,act='idea',W=null,beat=-1,done=false,goal=0,pro=0;
-const total=()=>Math.round(ans.reduce((s,v)=>s+(v||0),0)/60*100),mark=p=>document.documentElement.style.setProperty('--mk',p);
+const QK=[3,5,11,13,16],ALL=NONE.map((_,i)=>i);let set=QK;const total=()=>Math.round(set.reduce((s,i)=>s+(ans[i]||0),0)/(set.length*3)*100),mark=p=>document.documentElement.style.setProperty('--mk',p);
 /* ---------- simple / specialist ---------- */
 function setMode(v){pro=v;document.body.dataset.pro=v;$$('.mode [data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===v));if($('#q').firstChild&&cur<20)drawQ()}
 $$('.mode [data-m]').forEach(b=>b.onclick=()=>setMode(+b.dataset.m));
@@ -53,33 +53,34 @@ stops.forEach((b,i)=>b.onclick=()=>scrollTo({top:today.offsetTop+(today.offsetHe
 const box=$('#q'),dots=$('#dots');
 Q.forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',t('الممارسة ','Practice ')+(i+1));b.onclick=()=>go(i);dots.append(b)});
 function go(i){cur=i;drawQ();if(W&&act==='measure')W.focus(i)}
-function paint(){const s=total();$('#sc').textContent=s;[...dots.children].forEach((b,i)=>{b.dataset.v=ans[i]==null?'':ans[i];b.setAttribute('aria-current',cur===i)});if(act==='measure'){mark(s/100);if(W)apply()}}
-function drawQ(){const i=cur,all=ans.every(v=>v!=null);
- if(i>=20&&all){const ax=AX.map((a,k)=>[a,ans.slice(k*4,k*4+4).reduce((s,v)=>s+v,0)/12*100]),s=total(),lv=t(['في البداية','ينمو','متقدم','قدوة'],['Beginner','Developing','Advanced','Leading'])[s<40?0:s<60?1:s<80?2:3],low=ans.map((v,k)=>[v,k]).filter(x=>x[0]<3).sort((a,b)=>a[0]-b[0]).slice(0,3);
-  box.innerHTML='<h3 class="lvl">'+lv+'</h3><ul class="bars">'+ax.map(a=>'<li><span>'+a[0]+'</span><i style="--v:'+a[1]/100+'"></i><b>'+Math.round(a[1])+'</b></li>').join('')+'</ul>'+(low.length?'<p class="ax">'+t('ابدأ بهذي','Start with these')+'</p><ol class="low">'+low.map(l=>'<li>'+Q[l[1]][I][0]+'</li>').join('')+'</ol>':'')+'<div class="nav"><button type="button" class="btn" id="sv">'+t('احفظ البطاقة','Save the card')+'</button><button type="button" id="rst">'+t('من جديد','Start over')+'</button></div>';
-  $('#sv').onclick=()=>card(s,lv,ax);$('#rst').onclick=()=>{ans.fill(null);go(0);paint()};paint();return}
- if(i>=20){cur=ans.findIndex(v=>v==null);return drawQ()}
+function paint(){const s=total();$('#sc').textContent=s;[...dots.children].forEach((b,i)=>{b.dataset.v=ans[i]==null?'':ans[i];b.setAttribute('aria-current',cur===i);b.hidden=!set.includes(i)});dots.style.gridTemplateColumns='repeat('+set.length+',1fr)';$('#qn').textContent=set===QK?t('5 أسئلة','5 questions'):t('20 سؤال','20 questions');if(act==='measure'){mark(s/100);if(W)apply()}}
+function drawQ(){const i=cur,all=set.every(k=>ans[k]!=null);
+ if(i>=20&&all){const ax=AX.map((a,k)=>[a,set.filter(i=>i>>2===k).reduce((s,i,_,z)=>s+ans[i]/z.length,0)/3*100]),s=total(),lv=t(['في البداية','ينمو','متقدم','قدوة'],['Beginner','Developing','Advanced','Leading'])[s<40?0:s<60?1:s<80?2:3],low=set.map(k=>[ans[k],k]).filter(x=>x[0]<3).sort((a,b)=>a[0]-b[0]).slice(0,3);
+  box.innerHTML='<h3 class="lvl">'+lv+'</h3><ul class="bars">'+ax.map(a=>'<li><span>'+a[0]+'</span><i style="--v:'+a[1]/100+'"></i><b>'+Math.round(a[1])+'</b></li>').join('')+'</ul>'+(low.length?'<p class="ax">'+t('ابدأ بهذي','Start with these')+'</p><ol class="low">'+low.map(l=>'<li>'+Q[l[1]][I][0]+'</li>').join('')+'</ol>':'')+'<div class="nav">'+(set===QK?'<button type="button" class="btn o" id="mr">'+t('كمّل للعشرين','Do all 20')+'</button>':'')+'<button type="button" class="btn" id="sv">'+t('احفظ البطاقة','Save the card')+'</button><button type="button" id="rst">'+t('من جديد','Start over')+'</button></div>';
+  if($('#mr'))$('#mr').onclick=()=>{set=ALL;go(ans.findIndex(v=>v==null))};$('#sv').onclick=()=>card(s,lv,ax);$('#rst').onclick=()=>{ans.fill(null);set=QK;go(QK[0]);paint()};paint();return}
+ if(i>=20){cur=set.find(k=>ans[k]==null);return drawQ()}
+ const at=set.indexOf(i);
  const q=Q[i][I];
- box.innerHTML='<p class="ax">'+AX[i>>2]+' <span>'+(i+1)+t(' من 20',' of 20')+'</span></p><div class="qq"><h3 id="qt">'+q[0]+'</h3><p class="hint">'+q[pro?2:1]+'</p></div><div class="op" role="group" aria-labelledby="qt">'+LV.map((l,v)=>'<button type="button" data-v="'+v+'" aria-pressed="'+(ans[i]===v)+'"><i></i>'+l+'</button>').join('')+'</div><div class="nav">'+(i?'<button type="button" id="bk">'+t('رجوع','Back')+'</button>':'')+'<button type="button" id="smp">'+t('عبّها بمثال جاهز','Fill with a sample')+'</button></div>';
- box.querySelectorAll('.op button').forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.v;box.querySelectorAll('.op button').forEach(x=>x.setAttribute('aria-pressed',x===b));paint();if(W)W.focus(i);clearTimeout(go.t);go.t=setTimeout(()=>{let n=i+1;if(ans.every(v=>v!=null))n=20;else{while(n<20&&ans[n]!=null)n++;if(n>=20)n=ans.findIndex(v=>v==null)}go(n)},rm?250:620)});
- if(i)$('#bk').onclick=()=>go(i-1);$('#smp').onclick=()=>{clearTimeout(go.t);ans=SAMPLE.slice();cur=20;drawQ()};paint()}
+ box.innerHTML='<p class="ax">'+AX[i>>2]+' <span>'+(at+1)+t(' من ',' of ')+set.length+'</span></p><div class="qq"><h3 id="qt">'+q[0]+'</h3><p class="hint">'+q[pro?2:1]+'</p></div><div class="op" role="group" aria-labelledby="qt">'+LV.map((l,v)=>'<button type="button" data-v="'+v+'" aria-pressed="'+(ans[i]===v)+'"><i></i>'+l+'</button>').join('')+'</div><div class="nav">'+(at?'<button type="button" id="bk">'+t('رجوع','Back')+'</button>':'')+'<button type="button" id="smp">'+t('عبّها بمثال جاهز','Fill with a sample')+'</button></div>';
+ box.querySelectorAll('.op button').forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.v;box.querySelectorAll('.op button').forEach(x=>x.setAttribute('aria-pressed',x===b));paint();if(W)W.focus(i);clearTimeout(go.t);go.t=setTimeout(()=>{const L=set.filter(k=>ans[k]==null),n=L.length?(L.find(k=>k>i)??L[0]):20;go(n)},rm?250:620)});
+ if(at)$('#bk').onclick=()=>go(set[at-1]);$('#smp').onclick=()=>{clearTimeout(go.t);ans=SAMPLE.map((v,k)=>set.includes(k)?v:ans[k]);cur=20;drawQ()};paint()}
 /* ---------- vision ---------- */
 const gl=$('#goals');
 GOALS.forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.textContent=g.a[I];b.onclick=()=>setGoal(i);gl.append(b)});
 function setGoal(i){goal=i;const g=GOALS[i];[...gl.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- $('#gd').innerHTML='<ol class="chain">'+g.s[I].map((x,k)=>'<li style="--i:'+k+'"><span>'+x+'</span></li>').join('')+'</ol><p class="obj"><b>'+t('هدف الرؤية ','Vision objective ')+g.n+'</b>'+g.t[I]+'</p><p class="fine">'+t('هذا منطق الفكرة، والقياس هو اللي يثبته.','This is the logic of the idea. Measurement is what proves it.')+'</p>';if(W&&act==='vision')apply()}
+ $('#gd').innerHTML='<ul class="have">'+g.s[I].map((x,k)=>'<li style="--i:'+k+'">'+x+'</li>').join('')+'</ul><p class="obj"><b>'+t('هدف الرؤية ','Vision objective ')+g.n+'</b>'+g.t[I]+'</p><p class="fine">'+t('هذا منطق الفكرة، والقياس هو اللي يثبته.','This is the logic of the idea. Measurement is what proves it.')+'</p>';if(W&&act==='vision')apply()}
 /* ---------- baseline ---------- */
 const bs=$('#bs'),BASE=40;let ba=null,bDone=false;
 const wd=d=>d%100===0?d+' موظف زيادة':d===10?'10 موظفين زيادة':d+' موظف زيادة';
 function setB(v){bs.value=v;const r=70-Math.round(v),d=(BASE-r)*10;$('#bp').textContent=r+'%';bs.setAttribute('aria-valuetext',r+t('% يغادرون','% leave'));$('#base').dataset.d=d>0?'good':d<0?'bad':'';
- $('#br').innerHTML=d>0?t('<b>'+wd(d)+' يبقون</b>من كل 1000 موظف جديد.','<b>'+d+' more people stay</b>out of every 1,000 new hires.'):d<0?t('<b>'+wd(-d)+' يروحون</b>من كل 1000 موظف جديد.','<b>'+-d+' more people leave</b>out of every 1,000 new hires.'):t('<b>من هنا نبدأ</b>600 يبقون، و400 يروحون.','<b>We start here</b>600 stay, 400 leave.');
+ $('#br').innerHTML=d>0?t('<b>'+wd(d)+' يبقون</b>من كل 1000. يعني '+d+' وظيفة ما نرجع ندوّر لها بديل.','<b>'+d+' more people stay</b>out of every 1,000. That is '+d+' jobs you do not refill.'):d<0?t('<b>'+wd(-d)+' يروحون</b>من كل 1000 موظف جديد.','<b>'+-d+' more people leave</b>out of every 1,000 new hires.'):t('<b>من هنا نبدأ</b>600 يبقون، و400 يروحون.','<b>We start here</b>600 stay, 400 leave.');
  if(W&&act==='base')sceneB(r)}
 function sceneB(r){const k=(100-r)/5;W.levels(Array.from({length:20},(_,i)=>(i*7)%20<Math.floor(k)?3:0));W.score(100-r);W.dawn(cl((75-r)/60,.05,1))}
 bs.oninput=()=>{cancelAnimationFrame(ba);bDone=true;setB(+bs.value)};
 function demoB(){if(bDone)return;bDone=true;if(rm)return;const t0=performance.now(),f=n=>{const k=cl((n-t0-1500)/2600);setB(30+15*k*k*(3-2*k));if(k<1)ba=requestAnimationFrame(f)};ba=requestAnimationFrame(f)}
 /* ---------- scale ---------- */
 const rg=$('#rg'),ct=$('#ct');let auto=null,mapOn=0,mt=0,swept=false;const mb=$$('#mm button');
-function setN(n){n=Math.round(n);rg.value=n;ct.textContent=n;$('#ph').textContent=t(['جهة وحدة تقيس.','جهات من هنا وهناك، وكل وحدة تعرف درجتها.','قطاعات كاملة تنقاس بنفس المسطرة.','الصورة الوطنية بدت تبان.','نعرف وين يطلع موظفنا الجديد، ووين ينطفي.'],['One organization measuring.','Organizations here and there, each knowing its score.','Whole sectors on the same scale.','The national picture starts to show.','We know where new hires rise, and where they fade.'])[n<2?0:n<700?1:n<1500?2:n<2030?3:4];if(act==='scale'&&W)W.forest(n/2030)}
+function setN(n){n=Math.round(n);rg.value=n;ct.textContent=n;$('#ph').textContent=t(['جهة وحدة تعرف درجتها وتصلح.','جهات تقارن نفسها بجهات تشبهها.','قطاعات تتنافس على بيئة عمل أحسن.','اللي نجح عند جهة، ينتقل لغيرها.','والموظف هو الكسبان في كل مكان.'],['One employer knows its score and fixes.','Employers compare with others like them.','Sectors compete on better workplaces.','What works in one place moves to others.','And people win everywhere.'])[n<2?0:n<700?1:n<1500?2:n<2030?3:4];if(act==='scale'&&W)W.forest(n/2030)}
 function setMap(v){mapOn=v;clearTimeout(mt);mb.forEach((b,i)=>b.setAttribute('aria-pressed',i===v));if(W){W.map(v,v?0:1);if(v)mt=setTimeout(()=>W.map(1,1),rm?0:2300)}if(v)$('#ph').textContent=t('نفس النخيل على أرضه، والشمس تطلع عليه من الشرق.','The same palms on their own land, at sunrise.')}
 mb.forEach((b,i)=>b.onclick=()=>{cancelAnimationFrame(auto);if(auto!==null){auto=null;setN(2030)}swept=true;setMap(i)});
 rg.oninput=()=>{cancelAnimationFrame(auto);auto=null;if(!mapOn)clearTimeout(mt);setN(+rg.value)};
@@ -139,9 +140,9 @@ function onScroll(){const m=innerHeight*.52;let a=null,ix=0;acts.forEach((s,i)=>
   pb.forEach(x=>x.setAttribute('aria-current',x.hash==='#'+act));$$('.top nav a').forEach(x=>x.toggleAttribute('aria-current',x.hash==='#'+act));apply();if(still&&W){W.jump();W.step(.016,1)}}}
 addEventListener('scroll',onScroll,{passive:true});document.addEventListener('visibilitychange',onScroll);
 let rw=innerWidth,rh=innerHeight;addEventListener('resize',()=>{if(innerWidth===rw&&Math.abs(innerHeight-rh)<140)return;rw=innerWidth;rh=innerHeight;pnS=pnT;drawPath();if(!W)return;W.resize();apply();if(still){W.jump();W.step(.016,1)}});
-setWho(0);setDay(0);placeStops();setGoal(0);setMode(0);drawQ();setN(2030);setB(30);setPlay(playing);setStep(0);onScroll();drawCurve(0);cvS=0;pnS=pnT;drawPath();
+setWho(0);setDay(0);placeStops();setGoal(0);setMode(0);cur=QK[0];drawQ();setN(2030);setB(30);setPlay(playing);setStep(0);onScroll();drawCurve(0);cvS=0;pnS=pnT;drawPath();
 /* ---------- text first, scene after paint ---------- */
-function boot(){try{W=makeWorld($('#scene'),{land:(en?'../':'')+'img/land.webp',onTex(){if(still&&W){W.jump();W.step(.016,1)}},still:rm,input:document.querySelector('main'),onTap(x,y){if(act!=='measure'){W.gust();return}const i=W.pick(x,y);if(i>=0)go(i)}});
+function boot(){try{W=makeWorld($('#scene'),{land:(en?'../':'')+'img/land.webp',onTex(){if(still&&W){W.jump();W.step(.016,1)}},still:rm,input:document.querySelector('main'),onTap(x,y){if(act!=='measure'){W.gust();return}const i=W.pick(x,y);if(i>=0){if(!set.includes(i))set=ALL;go(i)}}});
   const raw=W;if(rm){const wrap=f=>(...a)=>{const r=f(...a);clearTimeout(boot.t);boot.t=setTimeout(()=>{raw.jump();raw.step(.016,1)},30);return r};['levels','score','hi','forest','view','map'].forEach(k=>{W[k]=wrap(W[k].bind(W))})}
   $('#scene').addEventListener('webglcontextlost',e=>{e.preventDefault();document.documentElement.classList.add('no3d')});
   if(beat<0)setBeat(0);apply();W.jump();W.step(.016,1);document.documentElement.classList.add('ready');W.run(!still)}
