@@ -15,11 +15,11 @@ const you=co.findIndex(c=>c.x>1&&c.x<2&&Math.abs(c.y-.866)<.1);let src=you,healA
 /* labels: [step from, step to, x, y (units of the map box), text, kind] */
 const L=[
 [1,1,-.56,-.4,t('فريقه|شال شغله عنه','The team|carries the load'),'r'],[1,1,.56,-.4,t('مديره|يدرّب من الصفر','The manager|starts from zero'),'r'],[1,1,-.56,.42,t('الشركة|تدوّر بديل','The company|searches and pays twice'),'r'],[1,1,.56,.42,t('الموظف|يبحث عن وظيفة','The person|is job hunting again'),'r'],
-[1,1,-.56,-.86,t('زميله يفكر يستقيل','A colleague thinks of leaving'),'s'],[1,1,.56,-.86,t('وقته راح في التدريب','Explains it all again'),'s'],[1,1,-.56,.88,t('وقت وتكلفة إضافية','Time and money gone'),'s'],[1,1,.56,.88,t('وظيفته صارت شاغرة','The job is empty again'),'s'],
-[2,2,-.56,-.52,t('جهازه ما كان جاهز','No laptop'),'c'],[2,2,.56,-.52,t('ما أحد استقبله','Nobody greeted them'),'c'],[2,2,-.56,.56,t('ما يعرف مهامه','Unclear what is expected'),'c'],[2,2,.56,.56,t('ما أحد سأل عنه','Nobody asked how it is going'),'c'],
+[1,1,-.56,-.86,t('زميله زاد الضغط عليه','More pressure on a colleague'),'s'],[1,1,.56,-.86,t('وقته راح في التدريب','Explains it all again'),'s'],[1,1,-.56,.88,t('وقت وتكلفة إضافية','Time and money gone'),'s'],[1,1,.56,.88,t('وظيفته صارت شاغرة','The job is empty again'),'s'],
+[2,2,-.56,-.52,t('من الموظف|ما التزم بالخطة','The person|did not follow the plan'),'c w'],[2,2,.56,-.52,t('من الجهة|ما جهّزت لوصوله','The employer|did not prepare'),'c'],[2,2,-.56,.56,t('من الموظف|ما طلب المساعدة','The person|did not ask for help'),'c w'],[2,2,.56,.56,t('من الجهة|ما وضّحت مهامه','The employer|did not explain the work'),'c'],
 [4,4,0,.27,t('وزارة الموارد البشرية|مالك مقترح','HR Ministry|Proposed owner'),'m'],
 [4,4,-.02,-.97,t('الوزارة تتابع','The ministry follows'),'k'],[4,4,-.02,.97,t('الشركة تقيس','The company measures'),'k'],
-[6,6,-.5,-.62,t('يقيس|جودة استقبال الموظف','Measures|how you receive people'),'v'],[6,6,.5,-.62,t('يكشف|مكان المشكلة','Reveals|where it goes wrong'),'v'],[6,6,-.5,.62,t('يحل|يوضّح وش تصلح أول','Solves|says what to fix first'),'v'],[6,6,.5,.62,t('يحد|من استقالات سببها التهيئة','Stops|exits caused by poor onboarding'),'v'],
+[6,6,-.5,-.62,t('يقيس|جودة استقبال الموظف','Measures|how you receive people'),'v'],[6,6,.5,-.62,t('يكشف|الضعف من أي طرف','Reveals|which side is weak'),'v'],[6,6,-.5,.62,t('يحل|يوضّح وش تصلح أول','Solves|says what to fix first'),'v'],[6,6,.5,.62,t('يحد|من خروج سببه التهيئة','Stops|exits caused by poor onboarding'),'v'],
 [7,7,0,.62,t('الهدف 4|زيادة معدلات التوظيف','Objective 4|Increase employment'),'m']];
 const el=L.map((l,i)=>{const d=document.createElement('div'),[a,b]=l[4].split('|');d.className='lb '+l[5];d.innerHTML='<b>'+a+'</b>'+(b?'<span>'+b+'</span>':'');box.append(d);return d});
 const cnt=document.createElement('div');cnt.className='cnt';box.append(cnt);
