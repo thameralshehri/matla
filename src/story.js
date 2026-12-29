@@ -20,7 +20,7 @@ const L=[
 [4,4,0,.27,t('وزارة الموارد البشرية|مالك مقترح','HR Ministry|Proposed owner'),'m'],
 [4,4,-.02,-.97,t('الوزارة تتابع','The ministry follows'),'k'],[4,4,-.02,.97,t('الشركة تقيس','The company measures'),'k'],
 [6,6,-.5,-.62,t('يقيس|جودة استقبال الموظف','Measures|how you receive people'),'v'],[6,6,.5,-.62,t('يكشف|الضعف من أي طرف','Reveals|which side is weak'),'v'],[6,6,-.5,.62,t('يحل|يوضّح وش تصلح أول','Solves|says what to fix first'),'v'],[6,6,.5,.62,t('يحد|من خروج سببه التهيئة','Stops|exits caused by poor onboarding'),'v'],
-[7,7,0,.62,t('الهدف 4|زيادة معدلات التوظيف','Objective 4|Increase employment'),'m']];
+[7,7,0,.62,t('الهدف 4، أثر غير مباشر|زيادة معدلات التوظيف','Objective 4, indirect|Increase employment'),'m']];
 const el=L.map((l,i)=>{const d=document.createElement('div'),[a,b]=l[4].split('|');d.className='lb '+l[5];d.innerHTML='<b>'+a+'</b>'+(b?'<span>'+b+'</span>':'');box.append(d);return d});
 const cnt=document.createElement('div');cnt.className='cnt';box.append(cnt);
 function size(){const s=$('.st2');W=s.clientWidth;H=s.clientHeight;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const m=mob();

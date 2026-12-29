@@ -1,7 +1,7 @@
 // each practice: [arabic: question, plain meaning, specialist term], [english: same]
 export const Q=[
-[['عقده موثّق في قوى قبل ما يباشر أو في يومها','يعني حقه محفوظ من أول يوم.','توثيق العقد، التزام نظامي'],['The contract is documented on Qiwa before or on day one','Their rights are protected from the start.','Contract authentication, statutory']],
-[['مسجّل في التأمينات أول ما يباشر','يعني اشتراكه ينحسب له من البداية.','تسجيل المشترك دون تأخير'],['Registered with GOSI as soon as they start','Their contributions count from the beginning.','Social insurance registration']],
+[['أحد يتواصل معه قبل ما يباشر، ويعرف تفاصيل أول يوم','يعني ما يوصل وهو ما يدري وين يروح ومين يقابل.','Pre-boarding'],['Someone contacts them before they start, with first-day details','They do not arrive wondering where to go.','Pre-boarding']],
+[['يعرف تفاصيل راتبه ومزاياه وإجازاته، ومين يراجع فيها','يعني ما يبدأ وفي باله أسئلة محد جاوبها.','Total Rewards Clarity'],['Knows their pay, benefits and leave, and who to ask','No unanswered questions on their mind.','Total rewards clarity']],
 [['يستلم سياسات الجهة مكتوبة ويوقّع عليها أول أسبوع','يعني ما يتفاجأ بقاعدة محد قالها له.','Policy Acknowledgment'],['Receives written policies and signs them in week one','No surprise rules nobody mentioned.','Policy acknowledgment']],
 [['جهازه وإيميله وبطاقته جاهزين يوم وصوله','يعني ما يقعد أول يوم يتفرج.','Day 1 Readiness'],['Laptop, email and access card are ready on arrival','They do not spend day one waiting.','Day 1 readiness']],
 [['وصفه الوظيفي واضح قبل ما يباشر أو في يومها','يعني يعرف وش المطلوب منه بالضبط.','Role Clarity'],['A clear job description before or on day one','They know exactly what is expected.','Role clarity']],
