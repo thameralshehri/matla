@@ -58,11 +58,3 @@ const xb=[...xd.children],xs=i=>{xb.forEach((b,k)=>b.setAttribute('aria-pressed'
 xb.forEach((b,i)=>b.onclick=()=>xs(i));xs(1);
 $('xs').innerHTML=`<p class="xe" dir="ltr">${X.map(su).join(' + ')} = <b>${tot}</b></p><p class="xe" dir="ltr">${tot} ÷ 60 × 100 = <b class="big2">${Math.round(tot/60*100)}</b></p><p class="xn">${ar?`لو أخذنا كلام الشركة لحاله، كانت ${Math.round(cl/60*100)}. الفرق هو اللي ما وصل الموظف.`:`On the company's word alone it would be ${Math.round(cl/60*100)}. The difference is what never reached the new hire.`}</p>`}
 })();
-
-;(()=>{const L=document.querySelector('.br5');if(!L)return;const I=[...L.querySelectorAll('img')],B=[...document.querySelectorAll('.b5 [data-d]')],z=document.getElementById('bz'),zi=z.querySelector('img'),R=document.dir==='rtl'?-1:1;let k=0;
-const st=()=>{const x=Math.abs(L.scrollLeft);B[0].disabled=x<8;B[1].disabled=x>L.scrollWidth-L.clientWidth-8};
-B.forEach(b=>b.onclick=()=>L.scrollBy({left:R*b.dataset.d*(L.children[1].offsetWidth+16),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));L.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);st();
-const sh=i=>{k=Math.max(0,Math.min(I.length-1,i));zi.src=I[k].src;zi.alt=I[k].alt;z.querySelector('[data-z="-1"]').disabled=!k;z.querySelector('[data-z="1"]').disabled=k===I.length-1};
-I.forEach((m,i)=>m.parentNode.onclick=()=>{sh(i);z.showModal()});
-z.onclick=e=>{const b=e.target.closest('[data-z]');if(b)+b.dataset.z?sh(k+ +b.dataset.z):z.close();else if(e.target===z)z.close()};
-z.onkeydown=e=>{if(e.key==='ArrowLeft')sh(k-R);if(e.key==='ArrowRight')sh(k+R)}})();
