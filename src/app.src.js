@@ -10,7 +10,7 @@ const QK=[3,5,11,13,16],ALL=NONE.map((_,i)=>i);let set=QK;const total=()=>Math.r
 function setMode(v){pro=v;document.body.dataset.pro=v;$$('.mode [data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===v));if($('#q').firstChild&&cur<20)drawQ()}
 $$('.mode [data-m]').forEach(b=>b.onclick=()=>setMode(+b.dataset.m));
 /* ---------- story ---------- */
-const S5=t(['كل يوم، فيه أحد يبدأ وظيفة جديدة.','وبعضهم يوصل، ومحد جاهز له. فيترك بدري.','ولو استقبلوه صح، يبقى ويطلع.','مطلع يقيس هالفرق بدرجة من 100.','عشان كل جهة تعرف وش تصلح.'],['Every day, someone starts a new job.','Some arrive to find nobody ready. So they leave early.','Welcomed well, they stay and rise.','Matla measures that difference, with a score out of 100.','So every employer knows what to fix.']);
+const S5=t(['كل يوم، فيه أحد يبدأ وظيفة جديدة.','وبعضهم يوصل، ومحد جاهز له. فيترك بدري.','ولو استقبلوه صح، يبقى ويطلع.','مطلع يقيس هالفرق بدرجة من 100.','وكل موظف يبقى، يقرّبنا من رؤية 2030.'],['Every day, someone starts a new job.','Some arrive to find nobody ready. So they leave early.','Welcomed well, they stay and rise.','Matla measures that difference, with a score out of 100.','Everyone who stays brings Vision 2030 closer.']);
 const SC=[w=>{w.view('tree');w.levels(NONE);w.size(.4);w.person(1,0,0);w.score(50);w.dawn(.42)},w=>{w.view('tree');w.levels(NONE);w.size(.4);w.person(1,0,1);w.score(0);w.dawn(0)},w=>{w.view('tree');w.levels(FULL);w.size(1);w.person(0,1,0);w.score(100);w.dawn(1)},w=>{w.view('tree');w.levels(SAMPLE);w.size(1);w.person(0,1,0);w.score(62);w.dawn(.72)},w=>{w.view('globe');w.levels(FULL);w.size(1);w.person(0,1,0);w.score(100);w.forest(1)}],MK=[.5,0,1,.62,1];
 let st=0;const D=4000;let el=0,playing=!rm,lastT=0;
 const cap=$('#cap'),segs=$$('#segs button'),pp=$('#pp');
@@ -73,9 +73,10 @@ function drawQ(){const i=cur,all=set.every(k=>ans[k]!=null);
  if(at)$('#bk').onclick=()=>go(set[at-1]);$('#smp').onclick=()=>{clearTimeout(go.t);ans=SAMPLE.map((v,k)=>set.includes(k)?v:ans[k]);cur=20;drawQ()};paint()}
 /* ---------- vision ---------- */
 const gl=$('#goals');
-GOALS.forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.textContent=g.a[I];b.onclick=()=>setGoal(i);gl.append(b)});
-function setGoal(i){goal=i;const g=GOALS[i];[...gl.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- $('#gd').innerHTML='<ul class="have">'+g.s[I].map((x,k)=>'<li style="--i:'+k+'">'+x+'</li>').join('')+'</ul><p class="obj"><b>'+(g.n?t('يدعم هدف الرؤية ','Supports Vision objective ')+g.n:t('النتيجة','The result'))+'</b>'+g.t[I]+'</p><p class="fine">'+t('هذا منطق الفكرة، والقياس هو اللي يثبته.','This is the logic of the idea. Measurement is what proves it.')+'</p>';if(W&&act==='vision')apply()}
+GOALS.forEach((g,i)=>{const b=document.createElement('button'),x=g.x[I];b.type='button';b.innerHTML='<i>'+x[0]+'</i><span><b>'+x[1]+'</b>'+x[2]+'</span>';b.onclick=()=>setGoal(i);gl.append(b)});
+$('#gd').innerHTML='<p class="obj"><b>'+t('يدعم الهدف 4 في رؤية 2030','Supports Vision 2030 objective 4')+'</b>'+t('زيادة معدلات التوظيف','Increase employment')+'</p><p class="fine">'+t('هذا منطق الفكرة، والقياس هو اللي يثبته.','This is the logic of the idea. Measurement is what proves it.')+'</p>';
+function setGoal(i){goal=i;[...gl.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));if(W&&act==='vision')apply()}
+let vT=0,vD=false;gl.addEventListener('click',()=>{vD=true;clearInterval(vT)});function demoV(){if(vD||rm)return;vD=true;vT=setInterval(()=>{if(act!=='vision')return;if(goal>=2){clearInterval(vT);return}setGoal(goal+1)},2200)}
 /* ---------- baseline ---------- */
 const bs=$('#bs'),BASE=40;let ba=null,bDone=false;
 const wd=d=>d%100===0?d+' موظف زيادة':d===10?'10 موظفين زيادة':d+' موظف زيادة';
@@ -138,7 +139,7 @@ function apply(){if(!W)return;layout();W.hi(null);if(act!=='scale'){clearTimeout
  if(act==='base'||act==='vision'||act==='measure'){W.view('tree');W.person(0,1);W.size(1)}
  if(act==='measure'){const s=total();W.levels(ans);W.size(.5+.5*Math.min(1,ans.filter(v=>v!=null).length/8));W.score(s);W.dawn(.12+.88*s/100)}
  if(act==='base'){sceneB(70-Math.round(+bs.value));demoB()}
- if(act==='vision'){W.levels(FULL);W.score(100);W.dawn(.6);W.hi(GOALS[goal].k);W.focus(GOALS[goal].k[0])}
+ if(act==='vision'){const g=GOALS[goal];W.levels(FULL.map(()=>g.l));W.size(g.z);W.score([35,70,100][goal]);W.dawn(g.d);demoV()}
  if(act==='scale'){W.view('globe');W.person(0,1);W.levels(FULL);W.size(1);W.score(100);W.forest(+rg.value/2030);W.map(mapOn,mapOn?1:null);sweep()}}
 let sceneOn=true,still=rm;const bar=$('#bar');
 function onScroll(){const m=innerHeight*.52;let a=null,ix=0;acts.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<=m&&r.bottom>m){a=s.id;ix=i}});

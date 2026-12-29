@@ -35,11 +35,11 @@ export const WHO=[
 [['أهل الرؤية','كل هدف كبير يمر من يوم موظف واحد. وهذا اليوم نقدر نقيسه.'],['I work on the Vision','Every big objective passes through one person’s day. And that day can be measured.']],
 [['متقاعد','سنين خبرتك كلها بدت بيوم أول. وأكيد تذكر اسم اللي علّمك فيه.'],['I am retired','All your years of experience began with one first day. You surely remember who taught you.']],
 [['بس مار','حياك! بس بكرة يا إنك جديد عند أحد، يا إن أحد جديد عندك.'],['Just passing by','Welcome! But tomorrow you will be new somewhere, or someone will be new with you.']]];
-// what one indicator does: label, four things, and the Vision objective it feeds
+// how it serves the Vision over time: [when, headline, plain line], practices lit, palm size, dawn
 export const GOALS=[
-{n:0,t:['بيئة عمل يبقى فيها الموظف','A workplace people stay in'],a:['داخل الجهة','Inside one employer'],s:[['تعرف درجتها','تصلح أضعف نقطة','موظفها يبقى','ما ترجع تدوّر بديل'],['Knows its score','Fixes its weakest point','Its people stay','No need to refill the job']],k:[3,5,13,15]},
-{n:0,t:['منافسة ترفع بيئات العمل كلها','Competition that lifts every workplace'],a:['بين الجهات','Between employers'],s:[['تقارن نفسها بمثيلتها','تتنافس على التحسّن','تتبادل اللي نجح','الموظف يختار الأفضل'],['Compares with its peers','Competes on improvement','Shares what worked','People choose the best']],k:[8,6,9,16,11]},
-{n:'4',t:['زيادة معدلات التوظيف','Increase employment'],a:['رؤية 2030','Vision 2030'],s:[['وظايف تثبت','ناس أقل ترجع تدوّر','شباب ينجحون في أول وظيفة','بيئة عمل صحية'],['Jobs that last','Fewer people searching again','Youth who succeed early','Healthier workplaces']],k:[12,10,18,7,14,17]}];
+{x:[['اليوم','كل جهة تقيس وتصلح','تعرف وين يضيع موظفها الجديد.'],['Today','Each employer measures and fixes','It learns where new hires get lost.']],l:1,z:.55,d:.4},
+{x:[['بكرة','الجهات تتنافس على الأحسن','فترتفع بيئات العمل، والموظف يبقى.'],['Tomorrow','Employers compete to be better','Workplaces improve, and people stay.']],l:2,z:.8,d:.7},
+{x:[['2030','وظايف تثبت، وبطالة أقل','اللي توظف كمّل، وما رجع يدوّر.'],['2030','Jobs that last, less unemployment','People who were hired stayed, and stopped searching.']],l:3,z:1,d:1}];
 
 // what people say -> what is behind it: [who, line, behind]
 export const SAYS=[
