@@ -28,7 +28,7 @@ let sy=0,gi=0,hi=0,bi=0;const swap=(e,h)=>{e.classList.remove('in');void e.offse
 const mk=(p,L,h,f)=>L.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=h(x[I],i);b.onclick=()=>f(i);p.append(b)});
 function setSay(i){sy=i;press($('#says'),i);swap($('#saw'),'<b>'+t('وش وراها؟','What is behind it?')+'</b>'+SAYS[i][I][2]);re('hear')}
 mk($('#says'),SAYS,x=>'<small>'+x[0]+'</small>'+x[1],setSay);
-$('#gr').innerHTML=GROW.map((g,i)=>'<li style="--w:'+(50+i*10)+'%"><b>'+g[I][0]+'</b><span>'+g[I][1]+'</span></li>').join('');
+$('#gr').innerHTML=GROW.map((g,i)=>'<li style="--w:'+(70+i*6)+'%"><b>'+g[I][0]+'</b><span>'+g[I][1]+'</span></li>').join('');
 function setGrow(i){gi=i;[...$('#gr').children].forEach((e,k)=>{e.classList.toggle('up',k<=i);e.inert=k>i});$('#gn').textContent=i<5?t('وبعدين؟','And then?'):t('عيدها','Replay');re('grow')}
 $('#gn').onclick=()=>setGrow((gi+1)%6);
 function setHow(i){hi=i;press($('#hw'),i);re('how')}

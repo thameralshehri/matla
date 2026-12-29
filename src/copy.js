@@ -49,12 +49,12 @@ export const SAYS=[
 [['الموارد البشرية','رجعنا ندوّر لنفس الوظيفة.','نفس السبب يتكرر، لأن محد سجّله ولا قاسه.'],['HR','We are hiring for the same job again.','The same cause repeats, because nobody recorded or measured it.']],
 [['أهله','ترك الوظيفة، يقول ما ارتحت.','«ما ارتحت» وراها شي نقدر نعرفه، لو سألنا بدري.'],['Family','They quit. They said it did not feel right.','Behind that line is something we could have known by asking early.']]];
 export const GROW=[
-[['أول يوم','جهازه مو جاهز، ومحد استقبله.'],['Day one','No laptop, and nobody to greet them.']],
-[['أول شهر','يحس إنه غلطان يوم قبل العرض.'],['Month one','They feel accepting was a mistake.']],
-[['قبل 180 يوم','يترك.'],['Before day 180','They leave.']],
-[['الفريق','يشيل شغله، ويتعب. وممكن غيره يلحقه.'],['The team','Carries the extra work. Others may follow.']],
-[['الجهة','ترجع تدوّر، وتدرّب، وتدفع من جديد.'],['The employer','Searches, trains and pays all over again.']],
-[['البلد','توظف واحد، ورجع يدوّر. وما فيه رقم يقول لنا كم مثله.'],['The country','Someone was hired, and is searching again. No number tells us how many.']]];
+[['أول يوم','وصل، وجهازه مو جاهز، ومحد استقبله.'],['Day one','They arrive. No laptop, and nobody to greet them.']],
+[['أول شهر','ندم إنه قبل الوظيفة.'],['Month one','They regret taking the job.']],
+[['قبل 180 يوم','ترك الوظيفة.'],['Before day 180','They quit.']],
+[['فريقه يخسر','شغله نزل عليهم، وتعبوا.'],['The team loses','Their work lands on everyone else.']],
+[['الشركة تخسر','ترجع تدوّر بديل، وتدرّبه من الصفر.'],['The company loses','It searches again, and trains from zero.']],
+[['سوق العمل يخسر','وظيفة رجعت فاضية، وشخص رجع يدوّر عمل.'],['The job market loses','An empty job again, and a person searching again.']]];
 export const HOW=[
 [['نسأل','الجهة تجاوب عن 20 شي بسيط: الجهاز جاهز؟ الأهداف واضحة؟ مديره استقبله؟ ونسأل الموظف نفسه عشان نتأكد.'],['Ask','The employer answers 20 simple things. Laptop ready? Goals clear? Did the manager greet them? Then we ask the new hire too, to be sure.']],
 [['نعطيها درجة','من 100، ومعها أضعف نقطة عندها. يعني تعرف وش تصلح أول.'],['Score','Out of 100, with the weakest point shown. So they know what to fix first.']],
