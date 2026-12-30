@@ -63,7 +63,7 @@ function frame(now,quiet){const dt=Math.min(60,now-T);T=now;const g=target(),k=1
 function mark(X,Y,s,c,a){x.strokeStyle='rgba('+c+','+a+')';x.lineWidth=s*.24;x.lineCap='butt';x.beginPath();x.arc(X,Y,s*.86,Math.PI,0);x.stroke();x.fillStyle='rgba('+c+','+a+')';x.beginPath();x.arc(X,Y-s*.42,s*.2,0,7);x.fill();x.beginPath();x.arc(X,Y,s*.38,Math.PI,0);x.fill()}
 cv.onclick=e=>{if(step!==5)return;const b=cv.getBoundingClientRect(),X=e.clientX-b.left,Y=e.clientY-b.top;let n=null,d=1e9;co.forEach(c=>{const k=Math.hypot(c.X-X,c.Y-Y);if(k<d){d=k;n=c}});if(d<60){src=n.i;co.forEach(c=>c.g=0);healAt=T}};
 const top=i=>sec.offsetTop+(sec.offsetHeight-innerHeight)*(i/(N-1));
-arts.forEach((a,i)=>a.querySelector('.nx').onclick=()=>i<N-1?scrollTo({top:top(i+1)+2,behavior:rm?'auto':'smooth'}):$('#measure').scrollIntoView({behavior:rm?'auto':'smooth'}));
+arts.forEach((a,i)=>a.querySelector('.nx').onclick=()=>i<N-1?scrollTo({top:top(i+1)+2,behavior:rm?'auto':'smooth'}):$('#proof').scrollIntoView({behavior:rm?'auto':'smooth'}));
 function scroll(){const p=(scrollY-sec.offsetTop)/(sec.offsetHeight-innerHeight);go(Math.max(0,Math.min(N-1,Math.round(p*(N-1)))))}
 function loop(n){if(on&&!document.hidden)frame(n);else T=n;requestAnimationFrame(loop)}
 size();T=performance.now();t0=T;scroll();addEventListener('scroll',scroll,{passive:true});let rw=innerWidth,rh=innerHeight;addEventListener('resize',()=>{if(innerWidth===rw&&Math.abs(innerHeight-rh)<140)return;rw=innerWidth;rh=innerHeight;size();if(rm)frame(T+33)});
